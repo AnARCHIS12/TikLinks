@@ -1,0 +1,7 @@
+tiklinks
+tiklinks-data/
+*.sqlite
+*.sqlite-*
+*.db
+web/dist/*
+!web/dist/.gitkeep

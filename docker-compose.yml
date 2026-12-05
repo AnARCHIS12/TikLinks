@@ -1,10 +1,38 @@
 services:
   tiklinks:
-    image: liberchat/tiklinks:latest
+    # Nom local distinct de l'image publiée (PHP) : aucun outil de mise à jour
+    # ne doit la remplacer.
+    image: tiklinks:local
+    # Construit depuis le dépôt : « docker compose up -d » suffit pour passer de
+    # PHP à la nouvelle version, sur le même volume.
+    build: .
+    pull_policy: build
+    labels:
+      com.centurylinklabs.watchtower.enable: "false"
     ports:
       - "${TIKLINKS_PORT:-4242}:4242"
     environment:
-      TIKLINKS_SITE_URL: "${TIKLINKS_SITE_URL:-https://votre-site/index.php}"
+      # Adresse publique, en https:// uniquement si le site est servi en HTTPS.
+      TIKLINKS_SITE_URL: "${TIKLINKS_SITE_URL:-}"
+      # Adresse du relais placé devant TikLinks, le cas échéant.
+      TIKLINKS_TRUSTED_PROXIES: "${TIKLINKS_TRUSTED_PROXIES:-}"
+      TIKLINKS_DATA_DIR: "/data"
+    volumes:
+      - tiklinks-data:/data
+    restart: unless-stopped
+
+  # Retour arrière : ancienne version PHP, sur le même volume.
+  tiklinks-php:
+    profiles: ["php"]
+    image: tiklinks:php
+    build:
+      context: .
+      dockerfile: Dockerfile.php
+    pull_policy: build
+    ports:
+      - "${TIKLINKS_PORT:-4242}:4242"
+    environment:
+      TIKLINKS_SITE_URL: "${TIKLINKS_SITE_URL:-}"
       TIKLINKS_DATA_DIR: "/data"
     volumes:
       - tiklinks-data:/data

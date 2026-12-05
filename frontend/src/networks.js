@@ -1,0 +1,28 @@
+// Logos locaux du Fediverse et d'AT Protocol (assets/icons/net).
+// Liste à tenir identique à networkIcons dans backend/internal/security/validate.go.
+export const networks = [
+  { icon: 'assets/icons/militant.svg', name: 'Militant' },
+  { icon: 'assets/icons/net/fediverse.svg', name: 'Fediverse' },
+  { icon: 'assets/icons/net/activitypub.svg', name: 'ActivityPub' },
+  { icon: 'assets/icons/net/mastodon.svg', name: 'Mastodon' },
+  { icon: 'assets/icons/net/bluesky.svg', name: 'Bluesky (AT Protocol)' },
+  { icon: 'assets/icons/net/pixelfed.svg', name: 'Pixelfed' },
+  { icon: 'assets/icons/net/peertube.svg', name: 'PeerTube' },
+  { icon: 'assets/icons/net/lemmy.svg', name: 'Lemmy' },
+  { icon: 'assets/icons/net/gotosocial.svg', name: 'GoToSocial' },
+  { icon: 'assets/icons/net/akkoma.svg', name: 'Akkoma' },
+  { icon: 'assets/icons/net/pleroma.svg', name: 'Pleroma' },
+  { icon: 'assets/icons/net/misskey.svg', name: 'Misskey' },
+  { icon: 'assets/icons/net/friendica.svg', name: 'Friendica' },
+  { icon: 'assets/icons/net/hubzilla.svg', name: 'Hubzilla' },
+  { icon: 'assets/icons/net/mobilizon.svg', name: 'Mobilizon' },
+  { icon: 'assets/icons/net/funkwhale.svg', name: 'Funkwhale' },
+  { icon: 'assets/icons/net/bookwyrm.svg', name: 'BookWyrm' },
+  { icon: 'assets/icons/net/writefreely.svg', name: 'WriteFreely' },
+  { icon: 'assets/icons/net/castopod.svg', name: 'Castopod' },
+  { icon: 'assets/icons/net/owncast.svg', name: 'Owncast' },
+  { icon: 'assets/icons/net/loops.svg', name: 'Loops' },
+  { icon: 'assets/icons/net/mbin.svg', name: 'Mbin' },
+  { icon: 'assets/icons/net/piefed.svg', name: 'PieFed' },
+  { icon: 'fa-brands fa-diaspora', name: 'diaspora*' },
+]

@@ -10,3 +10,15 @@ linkdata.sqlite-shm
 tiklinks-data/
 /tmp/
 tests/
+node_modules/
+frontend/node_modules/
+frontend/dist/
+backend/tiklinks
+*.log
+backend/web/dist/
+backend/tiklinks-data/
+*.avant-go-*
+**/*.sqlite*
+**/*.db
+**/*.avant-go-*
+**/tiklinks-data/
