@@ -21,6 +21,11 @@ function assertTest(string $name, bool $condition): void {
     }
 }
 
+foreach (['/x/linkdata.sqlite', '/x/linkdata.sqlite-wal', '/x/linkdata.sqlite.avant-go-1', '/x/tiklinks-data/a.txt'] as $path) {
+    assertTest("fichier de données refusé : " . basename($path), isForbiddenStatic($path, $path));
+}
+assertTest("icône servie", !isForbiddenStatic('/x/assets/icons/militant.svg', '/assets/icons/militant.svg'));
+
 // 1. Test safeCssUrl against XSS payloads
 $xssPayloads = [
     'https://evil.com/bg.png</style><script>alert(1)</script>' => '',

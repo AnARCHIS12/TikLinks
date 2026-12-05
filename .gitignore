@@ -1,0 +1,6 @@
+tiklinks-data/
+*.sqlite
+*.sqlite-*
+*.sqlite.*
+*.db
+*.avant-go-*

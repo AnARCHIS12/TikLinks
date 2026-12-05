@@ -6,6 +6,15 @@ declare(strict_types=1);
 // Stack: PHP 8+, SQLite WAL, file_get_contents (no cURL)
 // ============================================================
 
+// Fichiers que le serveur intégré ne doit jamais livrer, bases et copies comprises.
+function isForbiddenStatic(string $real, string $uriPath): bool {
+    $ext = strtolower(pathinfo($real, PATHINFO_EXTENSION));
+    return in_array($ext, ['db', 'htaccess', 'env', 'git', 'md', 'yml', 'yaml', 'dockerfile', 'php'], true)
+        || preg_match('/\.sqlite|avant-go/i', basename($real)) === 1
+        || str_contains($real . '/', '/tiklinks-data/')
+        || str_contains($uriPath, '/.');
+}
+
 // Static file router for PHP built-in server (php -S)
 if (php_sapi_name() === 'cli-server') {
     $uriPath = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) ?? '';
@@ -13,9 +22,7 @@ if (php_sapi_name() === 'cli-server') {
         $file = __DIR__ . $uriPath;
         $real = realpath($file);
         if ($real && str_starts_with($real, __DIR__) && is_file($real)) {
-            $ext = strtolower(pathinfo($real, PATHINFO_EXTENSION));
-            if (in_array($ext, ['sqlite', 'db', 'htaccess', 'env', 'git', 'md', 'yml', 'yaml', 'dockerfile', 'php'], true)
-                || str_contains($uriPath, '/.')) {
+            if (isForbiddenStatic($real, $uriPath)) {
                 http_response_code(403);
                 exit('Accès refusé');
             }
