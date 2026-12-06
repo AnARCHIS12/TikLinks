@@ -1,13 +1,13 @@
 # TikLinks
 
 <p align="center">
-  <img src="logo.png" alt="TikLinks" width="320">
+  <img src="docs/assets/logo.png" alt="TikLinks" width="320">
 </p>
 
 > Memgastigata ligopaĝo orientita al liberaj retoj: Go-servilo, Vue 3-interfaco, SQLite-datumbazo.<br>
 > La interfaco mem estas ankoraŭ nur en la franca.
 
-![statut](assets/badges/statut.svg) ![pile](assets/badges/pile.svg) ![docker](assets/badges/docker.svg) ![licence](assets/badges/licence.svg)
+![statut](docs/assets/badges/statut.svg) ![pile](docs/assets/badges/pile.svg) ![docker](docs/assets/badges/docker.svg) ![licence](docs/assets/badges/licence.svg)
 
 **Esperanto** • [Français](docs/i18n/README.fr.md) • [English](docs/i18n/README.en.md) • [Español](docs/i18n/README.es.md)
 
@@ -43,7 +43,7 @@ docker compose up -d
 - La publika bildo `liberchat/tiklinks:latest` enhavas la Go-version (`amd64` kaj `arm64`). Instalaĵo kreita per `docker run` migras per `docker pull liberchat/tiklinks:latest` kaj poste relanĉo de la ujo kun la sama volumo. La lasta PHP-bildo restas disponebla kiel `liberchat/tiklinks:php-8.3.36`.
 
 Neniam uzu `docker compose down -v`: tio forigas la datumojn.
-Reveno al PHP kaj detaloj: [dokumentaro de la Go-servilo (en la franca)](backend/README.md).
+Reveno al PHP kaj detaloj: [dokumentaro de la Go-servilo (en la franca)](docs/server.md).
 
 ## Funkcioj
 
@@ -136,11 +136,11 @@ La malnovaj adresoj `?u=` kaj `?action=` alidirektas al ĉi tiuj paĝoj.
 ```
 backend/        Go-servilo (API kaj liverado de la interfaco)
 frontend/       Interfaco Vue 3
-assets/         Piktogramoj, emblemoj kaj insignoj
-tests/          Testoj de la PHP-versio
-index.php       Malnova PHP-versio
-Dockerfile      Go-bildo
-Dockerfile.php  PHP-bildo, por reveni
+assets/         Piktogramoj kaj emblemoj de la aplikaĵo
+docker/         Dockerfile kaj Compose-servoj
+docs/           Dokumentaro, tradukoj kaj ekrankopioj
+legacy/php/     Malnova PHP-versio kaj ĝiaj testoj
+compose.yaml    Enirejo de Docker Compose
 ```
 
 ## Malnova PHP-versio
@@ -155,9 +155,9 @@ docker compose stop tiklinks
 docker compose --profile php up -d --build tiklinks-php
 ```
 
-Sekureca ĝisdatigo de la 21-a de oktobro 2026: la kritikaj vundeblecoj CVE-2026-109618 kaj CVE-2026-109619 koncernas la PHP-motoron. `Dockerfile.php` uzas `php:8.3.36-cli-alpine`, korektitan version. Sen Docker necesas PHP 8.2.35, 8.3.36, 8.4.27, 8.5.12 aŭ pli nova. [Oficiala averto](https://www.php.net/index.php#2026-10-21-5).
+Sekureca ĝisdatigo de la 21-a de oktobro 2026: la kritikaj vundeblecoj CVE-2026-109618 kaj CVE-2026-109619 koncernas la PHP-motoron. `legacy/php/Dockerfile` uzas `php:8.3.36-cli-alpine`, korektitan version. Sen Docker necesas PHP 8.2.35, 8.3.36, 8.4.27, 8.5.12 aŭ pli nova. [Oficiala averto](https://www.php.net/index.php#2026-10-21-5).
 
-Kun `php -S`, ĝisdatigu `index.php`: la antaŭaj versioj permesis elŝuti la ĵurnalon de la datumbazo (`.sqlite-wal`) kiam ĝi estis en la dosierujo de la retejo.
+Kun `php -S`, ĝisdatigu `legacy/php/index.php`: la antaŭaj versioj permesis elŝuti la ĵurnalon de la datumbazo (`.sqlite-wal`) kiam ĝi estis en la dosierujo de la retejo.
 
 ## Kontribui
 
@@ -174,7 +174,7 @@ Antaŭ ol proponi ŝanĝon:
 La Go-testo postulas C-tradukilon. Por la PHP-versio:
 
 ```bash
-TIKLINKS_DB_PATH=/tmp/tiklinks-test.sqlite php tests/security_test.php
+TIKLINKS_DB_PATH=/tmp/tiklinks-test.sqlite php legacy/php/tests/security_test.php
 ```
 
 ## Permesilo
@@ -185,10 +185,10 @@ MIT, vidu [LICENSE](LICENSE). La emblemoj de `assets/icons/net/` havas propran [
 
 ## Vojmapo de la migrado
 
-La migrado al Go kaj Vue.js estas priskribita en la dosierujo **roadmap** (en la franca), verkita antaŭ la reverkado:
+La migrado al Go kaj Vue.js estas priskribita en la dosierujo **docs/roadmap** (en la franca), verkita antaŭ la reverkado:
 
-- [`roadmap/README.md`](roadmap/README.md): enkonduko al la vojmapo
-- [`roadmap/plan.md`](roadmap/plan.md): taskoj, kreotaj aŭ ŝanĝotaj dosieroj, dependecoj
+- [`docs/roadmap/README.md`](docs/roadmap/README.md): enkonduko al la vojmapo
+- [`docs/roadmap/plan.md`](docs/roadmap/plan.md): taskoj, kreotaj aŭ ŝanĝotaj dosieroj, dependecoj
 
 Planitaj etapoj:
 

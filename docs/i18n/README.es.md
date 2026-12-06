@@ -1,13 +1,13 @@
 # TikLinks
 
 <p align="center">
-  <img src="../../logo.png" alt="TikLinks" width="320">
+  <img src="../../docs/assets/logo.png" alt="TikLinks" width="320">
 </p>
 
 > Página de enlaces autoalojada y orientada a las redes libres: servidor Go, interfaz Vue 3, base SQLite.<br>
 > La interfaz en sí solo existe por ahora en francés.
 
-![statut](../../assets/badges/statut.svg) ![pile](../../assets/badges/pile.svg) ![docker](../../assets/badges/docker.svg) ![licence](../../assets/badges/licence.svg)
+![statut](../../docs/assets/badges/statut.svg) ![pile](../../docs/assets/badges/pile.svg) ![docker](../../docs/assets/badges/docker.svg) ![licence](../../docs/assets/badges/licence.svg)
 
 [Esperanto](../../README.md) • [Français](README.fr.md) • [English](README.en.md) • **Español**
 
@@ -43,7 +43,7 @@ docker compose up -d
 - La imagen pública `liberchat/tiklinks:latest` contiene la versión Go (`amd64` y `arm64`). Una instalación creada con `docker run` migra con `docker pull liberchat/tiklinks:latest` y volviendo a lanzar el contenedor con el mismo volumen. La última imagen PHP sigue disponible como `liberchat/tiklinks:php-8.3.36`.
 
 No uses nunca `docker compose down -v`: borra los datos.
-Vuelta a PHP y detalles: [documentación del servidor Go (en francés)](../../backend/README.md).
+Vuelta a PHP y detalles: [documentación del servidor Go (en francés)](../../docs/server.md).
 
 ## Funciones
 
@@ -136,11 +136,11 @@ Las antiguas direcciones `?u=` y `?action=` redirigen a estas páginas.
 ```
 backend/        Servidor Go (API y entrega de la interfaz)
 frontend/       Interfaz Vue 3
-assets/         Iconos, logotipos e insignias
-tests/          Pruebas de la versión PHP
-index.php       Antigua versión PHP
-Dockerfile      Imagen Go
-Dockerfile.php  Imagen PHP, para volver atrás
+assets/         Iconos y logotipos de la aplicación
+docker/         Dockerfile y servicios Compose
+docs/           Documentación, traducciones y capturas
+legacy/php/     Antigua versión PHP y sus pruebas
+compose.yaml    Punto de entrada de Docker Compose
 ```
 
 ## Antigua versión PHP
@@ -155,9 +155,9 @@ docker compose stop tiklinks
 docker compose --profile php up -d --build tiklinks-php
 ```
 
-Actualización de seguridad del 21 de octubre de 2026: las vulnerabilidades críticas CVE-2026-109618 y CVE-2026-109619 afectan al motor PHP. `Dockerfile.php` usa `php:8.3.36-cli-alpine`, versión corregida. Sin Docker se necesita PHP 8.2.35, 8.3.36, 8.4.27, 8.5.12 o posterior. [Aviso oficial](https://www.php.net/index.php#2026-10-21-5).
+Actualización de seguridad del 21 de octubre de 2026: las vulnerabilidades críticas CVE-2026-109618 y CVE-2026-109619 afectan al motor PHP. `legacy/php/Dockerfile` usa `php:8.3.36-cli-alpine`, versión corregida. Sin Docker se necesita PHP 8.2.35, 8.3.36, 8.4.27, 8.5.12 o posterior. [Aviso oficial](https://www.php.net/index.php#2026-10-21-5).
 
-Con `php -S`, actualiza `index.php`: las versiones anteriores permitían descargar el diario de la base (`.sqlite-wal`) cuando estaba en la carpeta del sitio.
+Con `php -S`, actualiza `legacy/php/index.php`: las versiones anteriores permitían descargar el diario de la base (`.sqlite-wal`) cuando estaba en la carpeta del sitio.
 
 ## Contribuir
 
@@ -174,7 +174,7 @@ Antes de proponer un cambio:
 La prueba de Go exige un compilador de C. Para la versión PHP:
 
 ```bash
-TIKLINKS_DB_PATH=/tmp/tiklinks-test.sqlite php tests/security_test.php
+TIKLINKS_DB_PATH=/tmp/tiklinks-test.sqlite php legacy/php/tests/security_test.php
 ```
 
 ## Licencia
@@ -185,10 +185,10 @@ MIT, ver [LICENSE](../../LICENSE). Los logotipos de `assets/icons/net/` tienen s
 
 ## Hoja de ruta de la migración
 
-La migración a Go y Vue.js se describe en la carpeta **roadmap** (en francés), redactada antes de la reescritura:
+La migración a Go y Vue.js se describe en la carpeta **docs/roadmap** (en francés), redactada antes de la reescritura:
 
-- [`roadmap/README.md`](../../roadmap/README.md): introducción a la hoja de ruta
-- [`roadmap/plan.md`](../../roadmap/plan.md): tareas, archivos que crear o modificar, dependencias
+- [`docs/roadmap/README.md`](../../docs/roadmap/README.md): introducción a la hoja de ruta
+- [`docs/roadmap/plan.md`](../../docs/roadmap/plan.md): tareas, archivos que crear o modificar, dependencias
 
 Etapas previstas:
 

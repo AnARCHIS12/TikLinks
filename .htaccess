@@ -1,3 +1,4 @@
-<FilesMatch "\.(sqlite|sqlite-wal|sqlite-shm|db)$">
+# Installations Apache existantes : les anciennes bases restent sous cette racine.
+<FilesMatch "(\.sqlite|\.db$|avant-go)">
     Require all denied
 </FilesMatch>

@@ -1,5 +1,5 @@
-# Version Go (par défaut). L'ancienne image PHP reste dans Dockerfile.php.
-#   docker build -t tiklinks .
+# Image Go. Contexte de construction : la racine du dépôt.
+#   docker build -f docker/Dockerfile -t tiklinks .
 FROM node:22-alpine AS web
 WORKDIR /src/frontend
 COPY frontend/package.json frontend/package-lock.json ./

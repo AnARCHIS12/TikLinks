@@ -5,7 +5,9 @@ services:
     image: tiklinks:local
     # Construit depuis le dépôt : « docker compose up -d » suffit pour passer de
     # PHP à la nouvelle version, sur le même volume.
-    build: .
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
     pull_policy: build
     labels:
       com.centurylinklabs.watchtower.enable: "false"
@@ -26,8 +28,8 @@ services:
     profiles: ["php"]
     image: tiklinks:php
     build:
-      context: .
-      dockerfile: Dockerfile.php
+      context: ..
+      dockerfile: legacy/php/Dockerfile
     pull_policy: build
     ports:
       - "${TIKLINKS_PORT:-4242}:4242"

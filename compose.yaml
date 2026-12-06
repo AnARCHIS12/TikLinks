@@ -1,0 +1,4 @@
+# Garde « docker compose up -d » depuis la racine, avec le même nom de projet et
+# donc le même volume qu'avant. Les services sont décrits dans docker/.
+include:
+  - docker/compose.yml

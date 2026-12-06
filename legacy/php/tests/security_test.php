@@ -24,6 +24,17 @@ function assertTest(string $name, bool $condition): void {
 foreach (['/x/linkdata.sqlite', '/x/linkdata.sqlite-wal', '/x/linkdata.sqlite.avant-go-1', '/x/tiklinks-data/a.txt'] as $path) {
     assertTest("fichier de données refusé : " . basename($path), isForbiddenStatic($path, $path));
 }
+$tmp = sys_get_temp_dir() . '/tiklinks-' . bin2hex(random_bytes(6));
+mkdir($tmp . '/legacy/php', 0700, true);
+mkdir($tmp . '/tiklinks-data', 0700);
+assertTest("données locales par défaut", localDataDir($tmp . '/legacy/php') === $tmp . '/legacy/php/tiklinks-data');
+touch($tmp . '/tiklinks-data/linkdata.sqlite');
+assertTest("données de l'ancien emplacement retrouvées", localDataDir($tmp . '/legacy/php') === $tmp . '/tiklinks-data');
+unlink($tmp . '/tiklinks-data/linkdata.sqlite');
+foreach (['/tiklinks-data', '/legacy/php', '/legacy', ''] as $d) rmdir($tmp . $d);
+assertTest("assets du dépôt acceptés par le routeur", isInsideApp((string)realpath(__DIR__ . '/../assets/icons/militant.svg')));
+assertTest("fichier hors application refusé", !isInsideApp((string)realpath(__DIR__ . '/../../../README.md')));
+assertTest("le .htaccess racine protège les bases", str_contains((string)file_get_contents(__DIR__ . '/../../../.htaccess'), 'avant-go'));
 assertTest("icône servie", !isForbiddenStatic('/x/assets/icons/militant.svg', '/assets/icons/militant.svg'));
 
 // 1. Test safeCssUrl against XSS payloads

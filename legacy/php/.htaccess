@@ -1,0 +1,3 @@
+<FilesMatch "(\.sqlite|\.db$|avant-go)">
+    Require all denied
+</FilesMatch>

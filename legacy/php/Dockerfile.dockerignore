@@ -1,0 +1,5 @@
+# Contexte limité aux fichiers copiés dans l'image.
+*
+!legacy/php/index.php
+!legacy/php/.htaccess
+!assets

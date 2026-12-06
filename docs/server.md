@@ -34,7 +34,7 @@ La compilation du frontend est obligatoire avant celle du binaire.
 
 ## Docker
 
-Depuis la racine du dépôt :
+Depuis la racine du dépôt (les services sont décrits dans `docker/compose.yml`) :
 
 ```bash
 docker compose up -d
@@ -83,6 +83,17 @@ docker compose stop tiklinks
 ```bash
 docker compose --profile php up -d --build tiklinks-php
 ```
+
+Sans Docker, avec le serveur intégré de PHP :
+
+```bash
+(cd legacy/php && php -S 127.0.0.1:4242 index.php)
+```
+
+Les données restées dans `tiklinks-data/` à la racine du dépôt sont retrouvées. Une
+installation Apache qui servait la racine doit désormais pointer vers
+`/legacy/php/index.php` (liens symboliques autorisés) et définir `TIKLINKS_SITE_URL` en
+conséquence. Le `.htaccess` racine continue de refuser les bases et leurs copies.
 
 PHP affiche une icône de lien générique à la place des logos de réseaux ; la valeur
 reste en base. Pour revenir à Go :

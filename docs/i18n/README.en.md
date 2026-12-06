@@ -1,13 +1,13 @@
 # TikLinks
 
 <p align="center">
-  <img src="../../logo.png" alt="TikLinks" width="320">
+  <img src="../../docs/assets/logo.png" alt="TikLinks" width="320">
 </p>
 
 > Self-hosted link page geared towards free networks: Go server, Vue 3 interface, SQLite database.<br>
 > The interface itself is currently available in French only.
 
-![statut](../../assets/badges/statut.svg) ![pile](../../assets/badges/pile.svg) ![docker](../../assets/badges/docker.svg) ![licence](../../assets/badges/licence.svg)
+![statut](../../docs/assets/badges/statut.svg) ![pile](../../docs/assets/badges/pile.svg) ![docker](../../docs/assets/badges/docker.svg) ![licence](../../docs/assets/badges/licence.svg)
 
 [Esperanto](../../README.md) • [Français](README.fr.md) • **English** • [Español](README.es.md)
 
@@ -43,7 +43,7 @@ docker compose up -d
 - The public image `liberchat/tiklinks:latest` contains the Go version (`amd64` and `arm64`). An installation created with `docker run` migrates with `docker pull liberchat/tiklinks:latest`, then by restarting the container with the same volume. The last PHP image remains available as `liberchat/tiklinks:php-8.3.36`.
 
 Never use `docker compose down -v`: it deletes the data.
-Going back to PHP and details: [Go server documentation (in French)](../../backend/README.md).
+Going back to PHP and details: [Go server documentation (in French)](../../docs/server.md).
 
 ## Features
 
@@ -136,11 +136,11 @@ The old `?u=` and `?action=` addresses redirect to these pages.
 ```
 backend/        Go server (API and interface delivery)
 frontend/       Vue 3 interface
-assets/         Icons, logos and badges
-tests/          PHP version tests
-index.php       Old PHP version
-Dockerfile      Go image
-Dockerfile.php  PHP image, for rollback
+assets/         Application icons and logos
+docker/         Dockerfile and Compose services
+docs/           Documentation, translations and screenshots
+legacy/php/     Old PHP version and its tests
+compose.yaml    Docker Compose entry point
 ```
 
 ## Old PHP version
@@ -155,9 +155,9 @@ docker compose stop tiklinks
 docker compose --profile php up -d --build tiklinks-php
 ```
 
-Security update of 21 October 2026: the critical vulnerabilities CVE-2026-109618 and CVE-2026-109619 affect the PHP engine. `Dockerfile.php` uses `php:8.3.36-cli-alpine`, a fixed version. Without Docker, PHP 8.2.35, 8.3.36, 8.4.27, 8.5.12 or newer is required. [Official advisory](https://www.php.net/index.php#2026-10-21-5).
+Security update of 21 October 2026: the critical vulnerabilities CVE-2026-109618 and CVE-2026-109619 affect the PHP engine. `legacy/php/Dockerfile` uses `php:8.3.36-cli-alpine`, a fixed version. Without Docker, PHP 8.2.35, 8.3.36, 8.4.27, 8.5.12 or newer is required. [Official advisory](https://www.php.net/index.php#2026-10-21-5).
 
-With `php -S`, update `index.php`: earlier versions let anyone download the database journal (`.sqlite-wal`) when it was inside the site directory.
+With `php -S`, update `legacy/php/index.php`: earlier versions let anyone download the database journal (`.sqlite-wal`) when it was inside the site directory.
 
 ## Contributing
 
@@ -174,7 +174,7 @@ Before proposing a change:
 The Go test requires a C compiler. For the PHP version:
 
 ```bash
-TIKLINKS_DB_PATH=/tmp/tiklinks-test.sqlite php tests/security_test.php
+TIKLINKS_DB_PATH=/tmp/tiklinks-test.sqlite php legacy/php/tests/security_test.php
 ```
 
 ## License
@@ -185,10 +185,10 @@ MIT, see [LICENSE](../../LICENSE). The logos in `assets/icons/net/` have their o
 
 ## Migration roadmap
 
-The migration to Go and Vue.js is described in the **roadmap** directory (in French), written before the rewrite:
+The migration to Go and Vue.js is described in the **docs/roadmap** directory (in French), written before the rewrite:
 
-- [`roadmap/README.md`](../../roadmap/README.md): introduction to the roadmap
-- [`roadmap/plan.md`](../../roadmap/plan.md): tasks, files to create or change, dependencies
+- [`docs/roadmap/README.md`](../../docs/roadmap/README.md): introduction to the roadmap
+- [`docs/roadmap/plan.md`](../../docs/roadmap/plan.md): tasks, files to create or change, dependencies
 
 Planned steps:
 

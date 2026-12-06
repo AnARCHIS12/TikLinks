@@ -15,13 +15,28 @@ function isForbiddenStatic(string $real, string $uriPath): bool {
         || str_contains($uriPath, '/.');
 }
 
+// assets/ est un lien vers le dossier commun du dépôt (une vraie copie dans l'image).
+function isInsideApp(string $real): bool {
+    $assets = realpath(__DIR__ . '/assets');
+    return str_starts_with($real, __DIR__ . '/')
+        || ($assets !== false && str_starts_with($real, $assets . '/'));
+}
+
+// Retrouve les données restées à la racine du dépôt avant le déplacement de ce fichier.
+function localDataDir(string $appDir): string {
+    $local = $appDir . '/tiklinks-data';
+    $former = dirname($appDir, 2) . '/tiklinks-data';
+    $useFormer = !is_file($local . '/linkdata.sqlite') && is_file($former . '/linkdata.sqlite');
+    return $useFormer ? $former : $local;
+}
+
 // Static file router for PHP built-in server (php -S)
 if (php_sapi_name() === 'cli-server') {
     $uriPath = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) ?? '';
     if ($uriPath !== '' && $uriPath !== '/' && $uriPath !== '/index.php') {
         $file = __DIR__ . $uriPath;
         $real = realpath($file);
-        if ($real && str_starts_with($real, __DIR__) && is_file($real)) {
+        if ($real && isInsideApp($real) && is_file($real)) {
             if (isForbiddenStatic($real, $uriPath)) {
                 http_response_code(403);
                 exit('Accès refusé');
@@ -37,7 +52,7 @@ header('X-Frame-Options: SAMEORIGIN');
 header('Referrer-Policy: strict-origin-when-cross-origin');
 header("Permissions-Policy: geolocation=(), camera=(), microphone=()");
 
-define('DATA_DIR', getenv('TIKLINKS_DATA_DIR') ?: (is_dir('/data') ? '/data' : __DIR__ . '/tiklinks-data'));
+define('DATA_DIR', getenv('TIKLINKS_DATA_DIR') ?: (is_dir('/data') ? '/data' : localDataDir(__DIR__)));
 define('DB_PATH', getenv('TIKLINKS_DB_PATH') ?: DATA_DIR . '/linkdata.sqlite');
 function normalizeSiteUrl(?string $url): string {
     $url = trim((string)$url);
