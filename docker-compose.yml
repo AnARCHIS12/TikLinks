@@ -1,7 +1,7 @@
 services:
   tiklinks:
-    # Nom local distinct de l'image publiée (PHP) : aucun outil de mise à jour
-    # ne doit la remplacer.
+    # Nom local distinct de l'image publiée : le service reste celui construit
+    # depuis le dépôt.
     image: tiklinks:local
     # Construit depuis le dépôt : « docker compose up -d » suffit pour passer de
     # PHP à la nouvelle version, sur le même volume.

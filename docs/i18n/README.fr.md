@@ -19,6 +19,12 @@ docker compose up -d
 
 Puis ouvrir `http://localhost:4242`. Les données sont dans le volume Docker `tiklinks-data`.
 
+Ou avec l'image publique :
+
+```bash
+docker run -d --name tiklinks -p 4242:4242 -v tiklinks-data:/data liberchat/tiklinks:latest
+```
+
 ## Passage depuis la version PHP
 
 Une installation Docker Compose existante migre seule, sur le même volume :
@@ -34,7 +40,7 @@ docker compose up -d
 - Avant la première reprise, la base est copiée sous le nom `linkdata.sqlite.avant-go-<date>`. Si la copie échoue, le service ne démarre pas.
 - Comptes, mots de passe, secrets 2FA, profils, liens et anciennes adresses `index.php?u=pseudo` sont conservés. Les sessions ouvertes sont à rouvrir.
 - La copie contient les empreintes des mots de passe et les secrets 2FA : supprime-la une fois la bascule validée. Elle ne remplace pas une sauvegarde externe.
-- L'image publique `liberchat/tiklinks:latest` contient encore la version PHP. Une installation créée avec `docker run` ne migre pas par un simple `docker pull` : construis l'image depuis le dépôt (`docker build -t tiklinks:local .`) et relance le conteneur avec le même volume.
+- L'image publique `liberchat/tiklinks:latest` contient la version Go (`amd64` et `arm64`). Une installation créée avec `docker run` migre avec `docker pull liberchat/tiklinks:latest`, puis en relançant le conteneur avec le même volume. La dernière image PHP reste disponible sous `liberchat/tiklinks:php-8.3.36`.
 
 Ne jamais utiliser `docker compose down -v` : cela supprime les données.
 Retour à PHP et détails : [documentation du serveur Go](../../backend/README.md).
@@ -123,7 +129,7 @@ Les anciennes adresses `?u=` et `?action=` redirigent vers ces pages.
 |---|---|
 | Docker Compose | Migration depuis PHP essayée sur un volume de test |
 | Sans Docker, Linux | Prise en charge |
-| Image publique `liberchat/tiklinks:latest` | Encore en PHP |
+| Image publique `liberchat/tiklinks:latest` | Publiée, `amd64` et `arm64` |
 
 ## Structure
 

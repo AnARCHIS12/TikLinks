@@ -40,6 +40,14 @@ Depuis la racine du dépôt :
 docker compose up -d
 ```
 
+Image publiée (`amd64`, `arm64`) :
+
+```bash
+docker run -d --name tiklinks -p 4242:4242 -v tiklinks-data:/data liberchat/tiklinks:latest
+```
+
+La dernière image PHP reste disponible sous `liberchat/tiklinks:php-8.3.36`.
+
 ## Passage automatique depuis la version PHP
 
 Avec une installation Docker Compose, récupère le dépôt puis relance :

@@ -19,6 +19,12 @@ docker compose up -d
 
 Poste malfermu `http://localhost:4242`. La datumoj estas en la Docker-volumo `tiklinks-data`.
 
+Aŭ kun la publika bildo:
+
+```bash
+docker run -d --name tiklinks -p 4242:4242 -v tiklinks-data:/data liberchat/tiklinks:latest
+```
+
 ## Transiro de la PHP-versio
 
 Ekzistanta instalaĵo per Docker Compose migras memstare, sur la sama volumo:
@@ -34,7 +40,7 @@ docker compose up -d
 - Antaŭ la unua transpreno, la datumbazo estas kopiita kiel `linkdata.sqlite.avant-go-<dato>`. Se la kopio malsukcesas, la servo ne startas.
 - Kontoj, pasvortoj, 2FA-sekretoj, profiloj, ligoj kaj malnovaj adresoj `index.php?u=kaŝnomo` estas konservitaj. Oni devas denove ensaluti.
 - La kopio enhavas la pasvortajn haketojn kaj la 2FA-sekretojn: forigu ĝin post validigo de la transiro. Ĝi ne anstataŭas eksteran sekurkopion.
-- La publika bildo `liberchat/tiklinks:latest` ankoraŭ enhavas la PHP-version. Instalaĵo kreita per `docker run` ne migras per simpla `docker pull`: konstruu la bildon el la deponejo (`docker build -t tiklinks:local .`) kaj relanĉu la ujon kun la sama volumo.
+- La publika bildo `liberchat/tiklinks:latest` enhavas la Go-version (`amd64` kaj `arm64`). Instalaĵo kreita per `docker run` migras per `docker pull liberchat/tiklinks:latest` kaj poste relanĉo de la ujo kun la sama volumo. La lasta PHP-bildo restas disponebla kiel `liberchat/tiklinks:php-8.3.36`.
 
 Neniam uzu `docker compose down -v`: tio forigas la datumojn.
 Reveno al PHP kaj detaloj: [dokumentaro de la Go-servilo (en la franca)](backend/README.md).
@@ -123,7 +129,7 @@ La malnovaj adresoj `?u=` kaj `?action=` alidirektas al ĉi tiuj paĝoj.
 |---|---|
 | Docker Compose | Migrado de PHP provita sur testa volumo |
 | Sen Docker, Linux | Subtenata |
-| Publika bildo `liberchat/tiklinks:latest` | Ankoraŭ en PHP |
+| Publika bildo `liberchat/tiklinks:latest` | Publikigita, `amd64` kaj `arm64` |
 
 ## Strukturo
 

@@ -19,6 +19,12 @@ docker compose up -d
 
 Then open `http://localhost:4242`. Data lives in the `tiklinks-data` Docker volume.
 
+Or with the public image:
+
+```bash
+docker run -d --name tiklinks -p 4242:4242 -v tiklinks-data:/data liberchat/tiklinks:latest
+```
+
 ## Moving from the PHP version
 
 An existing Docker Compose installation migrates by itself, on the same volume:
@@ -34,7 +40,7 @@ docker compose up -d
 - Before the first takeover, the database is copied to `linkdata.sqlite.avant-go-<date>`. If the copy fails, the service does not start.
 - Accounts, passwords, 2FA secrets, profiles, links and old `index.php?u=nickname` addresses are kept. Users have to sign in again.
 - The copy contains password hashes and 2FA secrets: delete it once the switch is validated. It does not replace an external backup.
-- The public image `liberchat/tiklinks:latest` still contains the PHP version. An installation created with `docker run` does not migrate with a mere `docker pull`: build the image from the repository (`docker build -t tiklinks:local .`) and restart the container with the same volume.
+- The public image `liberchat/tiklinks:latest` contains the Go version (`amd64` and `arm64`). An installation created with `docker run` migrates with `docker pull liberchat/tiklinks:latest`, then by restarting the container with the same volume. The last PHP image remains available as `liberchat/tiklinks:php-8.3.36`.
 
 Never use `docker compose down -v`: it deletes the data.
 Going back to PHP and details: [Go server documentation (in French)](../../backend/README.md).
@@ -123,7 +129,7 @@ The old `?u=` and `?action=` addresses redirect to these pages.
 |---|---|
 | Docker Compose | Migration from PHP tried on a test volume |
 | Without Docker, Linux | Supported |
-| Public image `liberchat/tiklinks:latest` | Still PHP |
+| Public image `liberchat/tiklinks:latest` | Published, `amd64` and `arm64` |
 
 ## Layout
 
