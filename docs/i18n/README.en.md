@@ -7,7 +7,7 @@
 > Self-hosted link page geared towards free networks: Go server, Vue 3 interface, SQLite database.<br>
 > The interface itself is currently available in French only.
 
-![statut](../../docs/assets/badges/statut.svg) ![pile](../../docs/assets/badges/pile.svg) ![docker](../../docs/assets/badges/docker.svg) ![licence](../../docs/assets/badges/licence.svg)
+![statut](../../docs/assets/badges/statut-stable.svg) ![pile](../../docs/assets/badges/pile.svg) ![docker](../../docs/assets/badges/docker.svg) ![licence](../../docs/assets/badges/licence.svg)
 
 [Esperanto](../../README.md) • [Français](README.fr.md) • **English** • [Español](README.es.md)
 

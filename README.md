@@ -7,7 +7,7 @@
 > Memgastigata ligopaĝo orientita al liberaj retoj: Go-servilo, Vue 3-interfaco, SQLite-datumbazo.<br>
 > La interfaco mem estas ankoraŭ nur en la franca.
 
-![statut](docs/assets/badges/statut.svg) ![pile](docs/assets/badges/pile.svg) ![docker](docs/assets/badges/docker.svg) ![licence](docs/assets/badges/licence.svg)
+![statut](docs/assets/badges/statut-stable.svg) ![pile](docs/assets/badges/pile.svg) ![docker](docs/assets/badges/docker.svg) ![licence](docs/assets/badges/licence.svg)
 
 **Esperanto** • [Français](docs/i18n/README.fr.md) • [English](docs/i18n/README.en.md) • [Español](docs/i18n/README.es.md)
 

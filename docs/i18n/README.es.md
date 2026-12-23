@@ -7,7 +7,7 @@
 > Página de enlaces autoalojada y orientada a las redes libres: servidor Go, interfaz Vue 3, base SQLite.<br>
 > La interfaz en sí solo existe por ahora en francés.
 
-![statut](../../docs/assets/badges/statut.svg) ![pile](../../docs/assets/badges/pile.svg) ![docker](../../docs/assets/badges/docker.svg) ![licence](../../docs/assets/badges/licence.svg)
+![statut](../../docs/assets/badges/statut-stable.svg) ![pile](../../docs/assets/badges/pile.svg) ![docker](../../docs/assets/badges/docker.svg) ![licence](../../docs/assets/badges/licence.svg)
 
 [Esperanto](../../README.md) • [Français](README.fr.md) • [English](README.en.md) • **Español**
 
