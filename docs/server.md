@@ -30,6 +30,7 @@ La compilation du frontend est obligatoire avant celle du binaire.
 | `TIKLINKS_DB_PATH` | Chemin de la base SQLite |
 | `PORT`, `TIKLINKS_BIND` | Port (4242) et adresse d'écoute (toutes) |
 | `TIKLINKS_SITE_URL` | Adresse publique ; en `https://`, les cookies exigent HTTPS |
+| `TIKLINKS_CAPTCHA` | `off` désactive la preuve anti-robot à l'inscription (active seulement en HTTPS) |
 | `TIKLINKS_TRUSTED_PROXIES` | Relais autorisés à transmettre l'adresse cliente. Obligatoire derrière un relais, sinon tout le monde partage les mêmes limites |
 
 ## Docker

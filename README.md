@@ -6,7 +6,7 @@
 
 > Memgastigata ligopaĝo orientita al liberaj retoj: Go-servilo, Vue 3-interfaco, SQLite-datumbazo.
 
-![statut](docs/assets/badges/statut-stable.svg) ![version](docs/assets/badges/version.svg) ![pile](docs/assets/badges/pile.svg) ![docker](docs/assets/badges/docker.svg) ![licence](docs/assets/badges/licence.svg)
+![statut](docs/assets/badges/statut-stable.svg) ![version](docs/assets/badges/version-1.0.1.svg) ![pile](docs/assets/badges/pile.svg) ![docker](docs/assets/badges/docker.svg) ![licence](docs/assets/badges/licence.svg)
 
 **Esperanto** • [Français](docs/i18n/README.fr.md) • [English](docs/i18n/README.en.md) • [Español](docs/i18n/README.es.md)
 
@@ -81,6 +81,7 @@ Reveno al PHP kaj detaloj: [dokumentaro de la Go-servilo (en la franca)](docs/se
 | `TIKLINKS_PORT` | Pordo publikigita de Docker Compose (4242) |
 | `TIKLINKS_SITE_URL` | Publika adreso. Kun `https://`, la kuketoj postulas HTTPS; lasu malplena por loka aliro per HTTP |
 | `TIKLINKS_TRUSTED_PROXIES` | Adreso de la retperanto antaŭ TikLinks. Difinu ĝin malantaŭ retperanto, alie ĉiuj dividas la samajn limojn de provoj |
+| `TIKLINKS_CAPTCHA` | Kontraŭrobota kontrolo (ALTCHA) ĉe la aliĝo, aktiva nur per HTTPS; `off` por malŝalti ĝin |
 | `TIKLINKS_DATA_DIR` | Dosierujo de la datumoj (`/data`, alie `tiklinks-data/`) |
 | `TIKLINKS_DB_PATH` | Plena vojo de la SQLite-datumbazo |
 | `PORT`, `TIKLINKS_BIND` | Pordo kaj aŭskulta adreso, ekster Docker Compose |

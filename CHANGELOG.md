@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 - 2026-12-23
+
+- Vérification anti-robot (ALTCHA) à l'inscription, servie par TikLinks, sans service extérieur. Active dès que le site est en HTTPS ; `TIKLINKS_CAPTCHA=off` la désactive.
+
 ## 1.0.0 - 2026-12-23
 
 Première version publiée de TikLinks en Go et Vue 3.

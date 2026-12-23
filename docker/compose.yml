@@ -19,6 +19,8 @@ services:
       # Adresse du relais placé devant TikLinks, le cas échéant.
       TIKLINKS_TRUSTED_PROXIES: "${TIKLINKS_TRUSTED_PROXIES:-}"
       TIKLINKS_DATA_DIR: "/data"
+      # « off » désactive la preuve anti-robot (active seulement en HTTPS).
+      TIKLINKS_CAPTCHA: "${TIKLINKS_CAPTCHA:-}"
     volumes:
       - tiklinks-data:/data
     restart: unless-stopped

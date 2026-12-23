@@ -1,6 +1,8 @@
 <script setup>
 import { t } from '../i18n'
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
+import { api } from '../api'
+import AltchaBox from '../components/AltchaBox.vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
 
@@ -11,13 +13,28 @@ const username = ref('')
 const displayName = ref('')
 const password = ref('')
 const submitting = ref(false)
+const captcha = ref(false)
+const proof = ref('')
+// Une preuve ne sert qu'une fois : recréer la case après un échec.
+const attempt = ref(0)
+
+onMounted(async () => {
+  try {
+    captcha.value = (await api.captcha()).required === true
+  } catch (err) {
+    auth.error = err.message
+  }
+})
 
 async function submit() {
   submitting.value = true
-  const ok = await auth.register(username.value, password.value, displayName.value)
+  const ok = await auth.register(username.value, password.value, displayName.value, proof.value)
   submitting.value = false
   if (ok) {
     router.push('/admin')
+  } else {
+    proof.value = ''
+    attempt.value++
   }
 }
 </script>
@@ -50,7 +67,8 @@ async function submit() {
               autocomplete="new-password"
             />
           </div>
-          <button type="submit" class="btn" :disabled="submitting">
+          <AltchaBox v-if="captcha" :key="attempt" @proof="proof = $event" />
+          <button type="submit" class="btn" :disabled="submitting || (captcha && !proof)">
             <i class="fa-solid fa-user-plus"></i>
             {{ submitting ? t('auth.creating') : t('home.create') }}
           </button>

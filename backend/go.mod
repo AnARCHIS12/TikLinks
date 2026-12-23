@@ -3,6 +3,7 @@ module tiklinks
 go 1.26.0
 
 require (
+	github.com/altcha-org/altcha-lib-go/v2 v2.5.0
 	github.com/gin-gonic/gin v1.9.1
 	github.com/mattn/go-sqlite3 v1.14.22
 	github.com/skip2/go-qrcode v0.0.0-20200617195104-da1b6568686e

@@ -53,6 +53,7 @@ func run() error {
 	handler, err := httpapi.New(db, httpapi.Config{
 		Web: dist, Assets: assetsDir(), SiteURL: site,
 		TrustedProxies: list(os.Getenv("TIKLINKS_TRUSTED_PROXIES")),
+		CaptchaOff:     os.Getenv("TIKLINKS_CAPTCHA") == "off",
 	})
 	if err != nil {
 		return err

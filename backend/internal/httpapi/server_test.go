@@ -198,7 +198,7 @@ func TestForeignAndAnonymousWritesAreRefused(t *testing.T) {
 func TestCookieAttributes(t *testing.T) {
 	base := newServer(t, filepath.Join(t.TempDir(), "db.sqlite"))
 	_, _, res := newClient(t, base).do(http.MethodPost, "/api/register",
-		url.Values{"username": {"bob"}, "password": {password}}, map[string]string{"X-Forwarded-Proto": "https"})
+		url.Values{"username": {"bob"}, "password": {password}, "altcha": {solve(t, base)}}, https)
 	cookie := res.Header.Get("Set-Cookie")
 	for _, flag := range []string{"__Host-", "HttpOnly", "Secure", "SameSite=Lax"} {
 		if !strings.Contains(cookie, flag) {

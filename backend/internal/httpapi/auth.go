@@ -150,6 +150,11 @@ func (s *server) register(c *gin.Context) {
 		fail(c, http.StatusBadRequest, "bad_credentials_format")
 		return
 	}
+	// La preuve d'abord : une requête sans elle ne doit pas entamer le quota.
+	if s.captchaRequired(c.Request) && !s.captcha.verify(c.PostForm("altcha")) {
+		fail(c, http.StatusUnprocessableEntity, "captcha")
+		return
+	}
 	if !s.allow(c, "register_ip_"+clientKey(c), "register", maxAttempts, time.Hour) {
 		return
 	}

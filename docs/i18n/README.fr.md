@@ -6,7 +6,7 @@
 
 > Page de liens auto-hébergée, orientée réseaux libres : serveur Go, interface Vue 3, base SQLite.
 
-![statut](../../docs/assets/badges/statut-stable.svg) ![version](../../docs/assets/badges/version.svg) ![pile](../../docs/assets/badges/pile.svg) ![docker](../../docs/assets/badges/docker.svg) ![licence](../../docs/assets/badges/licence.svg)
+![statut](../../docs/assets/badges/statut-stable.svg) ![version](../../docs/assets/badges/version-1.0.1.svg) ![pile](../../docs/assets/badges/pile.svg) ![docker](../../docs/assets/badges/docker.svg) ![licence](../../docs/assets/badges/licence.svg)
 
 [Esperanto](../../README.md) • **Français** • [English](README.en.md) • [Español](README.es.md)
 
@@ -81,6 +81,7 @@ Retour à PHP et détails : [documentation du serveur Go](../../docs/server.md).
 | `TIKLINKS_PORT` | Port publié par Docker Compose (4242) |
 | `TIKLINKS_SITE_URL` | Adresse publique. En `https://`, les cookies exigent HTTPS ; laisser vide pour un accès local en HTTP |
 | `TIKLINKS_TRUSTED_PROXIES` | Adresse du relais placé devant TikLinks. À définir derrière un relais, sinon tout le monde partage les mêmes limites de tentatives |
+| `TIKLINKS_CAPTCHA` | Vérification anti-robot (ALTCHA) à l’inscription, active seulement en HTTPS ; `off` pour la désactiver |
 | `TIKLINKS_DATA_DIR` | Dossier des données (`/data`, sinon `tiklinks-data/`) |
 | `TIKLINKS_DB_PATH` | Chemin complet de la base SQLite |
 | `PORT`, `TIKLINKS_BIND` | Port et adresse d'écoute, hors Docker Compose |

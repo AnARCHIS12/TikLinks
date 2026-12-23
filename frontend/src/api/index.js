@@ -40,6 +40,7 @@ export const api = {
 
   // Session
   me: () => request('/api/me'),
+  captcha: () => request('/api/captcha'),
   register: (body) => request('/api/register', { method: 'POST', body }),
   login: (body) => request('/api/login', { method: 'POST', body }),
   logout: () => request('/api/logout', { method: 'POST' }),

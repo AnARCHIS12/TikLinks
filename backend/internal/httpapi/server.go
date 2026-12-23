@@ -20,11 +20,13 @@ type Config struct {
 	Assets         string   // dossier des icônes et polices
 	SiteURL        string   // adresse publique, facultative
 	TrustedProxies []string // relais autorisés à fournir X-Forwarded-For
+	CaptchaOff     bool     // désactive la preuve de travail à l'inscription
 }
 
 type server struct {
-	store *store.Store
-	cfg   Config
+	store   *store.Store
+	cfg     Config
+	captcha *captcha
 }
 
 const (
@@ -36,7 +38,11 @@ const (
 
 // New construit le gestionnaire HTTP.
 func New(s *store.Store, cfg Config) (http.Handler, error) {
-	srv := &server{store: s, cfg: cfg}
+	proof, err := newCaptcha()
+	if err != nil {
+		return nil, err
+	}
+	srv := &server{store: s, cfg: cfg, captcha: proof}
 	r := gin.New()
 	r.Use(gin.Logger(), gin.Recovery(), securityHeaders)
 	if err := r.SetTrustedProxies(cfg.TrustedProxies); err != nil {
@@ -48,6 +54,8 @@ func New(s *store.Store, cfg Config) (http.Handler, error) {
 	api := r.Group("/api", srv.guard)
 	api.GET("/me", srv.auth(srv.me))
 	api.GET("/public/:username", srv.publicMember)
+	api.GET("/captcha", srv.captchaState)
+	api.GET("/challenge", srv.captchaChallenge)
 	api.POST("/register", srv.register)
 	api.POST("/login", srv.login)
 	api.POST("/verify_totp", srv.verifyTOTP)
@@ -133,6 +141,7 @@ func (s *server) secureCookies(r *http.Request) bool {
 var errorMessages = map[string]string{
 	"session_expired":        "Session expirée.",
 	"too_many":               "Trop de tentatives. Réessaie plus tard.",
+	"captcha":                "La vérification anti-robot a échoué. Recoche la case.",
 	"bad_credentials_format": "Pseudo 3-32 caractères (lettres, chiffres, . _ -), mot de passe de 8 à 72 caractères.",
 	"username_taken":         "Nom d'utilisateur déjà pris.",
 	"bad_login":              "Identifiants incorrects.",

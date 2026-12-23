@@ -39,10 +39,10 @@ export const useAuthStore = defineStore('auth', {
       }
     },
 
-    async register(username, password, displayName) {
+    async register(username, password, displayName, proof = '') {
       this.error = null
       try {
-        await api.register({ username, password, display_name: displayName })
+        await api.register({ username, password, display_name: displayName, altcha: proof })
         return await this.fetchMe()
       } catch (err) {
         this.error = err.message

@@ -6,7 +6,7 @@
 
 > Self-hosted link page geared towards free networks: Go server, Vue 3 interface, SQLite database.
 
-![statut](../../docs/assets/badges/statut-stable.svg) ![version](../../docs/assets/badges/version.svg) ![pile](../../docs/assets/badges/pile.svg) ![docker](../../docs/assets/badges/docker.svg) ![licence](../../docs/assets/badges/licence.svg)
+![statut](../../docs/assets/badges/statut-stable.svg) ![version](../../docs/assets/badges/version-1.0.1.svg) ![pile](../../docs/assets/badges/pile.svg) ![docker](../../docs/assets/badges/docker.svg) ![licence](../../docs/assets/badges/licence.svg)
 
 [Esperanto](../../README.md) • [Français](README.fr.md) • **English** • [Español](README.es.md)
 
@@ -81,6 +81,7 @@ Going back to PHP and details: [Go server documentation (in French)](../../docs/
 | `TIKLINKS_PORT` | Port published by Docker Compose (4242) |
 | `TIKLINKS_SITE_URL` | Public address. With `https://`, cookies require HTTPS; leave empty for local HTTP access |
 | `TIKLINKS_TRUSTED_PROXIES` | Address of the proxy in front of TikLinks. Set it behind a proxy, otherwise everyone shares the same attempt limits |
+| `TIKLINKS_CAPTCHA` | Anti-bot check (ALTCHA) on sign-up, active over HTTPS only; `off` disables it |
 | `TIKLINKS_DATA_DIR` | Data directory (`/data`, otherwise `tiklinks-data/`) |
 | `TIKLINKS_DB_PATH` | Full path of the SQLite database |
 | `PORT`, `TIKLINKS_BIND` | Port and listening address, outside Docker Compose |
