@@ -182,19 +182,3 @@ TIKLINKS_DB_PATH=/tmp/tiklinks-test.sqlite php legacy/php/tests/security_test.ph
 MIT, vidu [LICENSE](LICENSE). La emblemoj de `assets/icons/net/` havas propran [atribuon](assets/icons/net/LICENSE.md).
 
 > Konsilo: metu la adreson `/u/via-kaŝnomo` en la biografion de viaj retoj.
-
-## Vojmapo de la migrado
-
-La migrado al Go kaj Vue.js estas priskribita en la dosierujo **docs/roadmap** (en la franca), verkita antaŭ la reverkado:
-
-- [`docs/roadmap/README.md`](docs/roadmap/README.md): enkonduko al la vojmapo
-- [`docs/roadmap/plan.md`](docs/roadmap/plan.md): taskoj, kreotaj aŭ ŝanĝotaj dosieroj, dependecoj
-
-Planitaj etapoj:
-
-1. Analizo kaj distranĉo de la ekzistanta PHP-kodo.
-2. Arkitekturo de la Go-servilo (Gin, traktiloj, servoj).
-3. Realigo de la REST-API kaj migrado de la PHP-funkcioj (`normalizeSiteUrl`, `assetUrl`, `qrSvg` ktp.).
-4. Starigo de la Vue.js-projekto kun Vite kaj integrado de la interfacaj eroj.
-5. Unuopaj kaj funkciaj testoj (Go testing, Vitest, Cypress).
-6. CI/CD kaj disvolvado per Docker.

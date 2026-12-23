@@ -182,19 +182,3 @@ TIKLINKS_DB_PATH=/tmp/tiklinks-test.sqlite php legacy/php/tests/security_test.ph
 MIT, see [LICENSE](../../LICENSE). The logos in `assets/icons/net/` have their own [attribution](../../assets/icons/net/LICENSE.md).
 
 > Tip: put the `/u/yournickname` address in the bio of your networks.
-
-## Migration roadmap
-
-The migration to Go and Vue.js is described in the **docs/roadmap** directory (in French), written before the rewrite:
-
-- [`docs/roadmap/README.md`](../../docs/roadmap/README.md): introduction to the roadmap
-- [`docs/roadmap/plan.md`](../../docs/roadmap/plan.md): tasks, files to create or change, dependencies
-
-Planned steps:
-
-1. Analysis and breakdown of the existing PHP code.
-2. Go server architecture (Gin, handlers, services).
-3. REST API implementation and migration of the PHP functions (`normalizeSiteUrl`, `assetUrl`, `qrSvg`, etc.).
-4. Vue.js project setup with Vite and integration of interface components.
-5. Unit and functional tests (Go testing, Vitest, Cypress).
-6. CI/CD and Docker deployment.
