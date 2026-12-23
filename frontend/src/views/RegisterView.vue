@@ -1,4 +1,5 @@
 <script setup>
+import { t } from '../i18n'
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
@@ -25,21 +26,21 @@ async function submit() {
   <div class="auth-page">
     <div class="box">
       <div class="logo">Tik<span>Links</span></div>
-      <div class="tagline">// crée ta page de liens libres //</div>
+      <div class="tagline">{{ t('auth.tagline') }}</div>
       <div class="card">
-        <div class="card-title">CRÉER UN COMPTE</div>
+        <div class="card-title">{{ t('auth.registerTitle') }}</div>
         <div v-if="auth.error" class="error">{{ auth.error }}</div>
         <form @submit.prevent="submit">
           <div class="form-group">
-            <label>Nom d'utilisateur</label>
-            <input v-model="username" type="text" placeholder="tonpseudo" required autocomplete="username" />
+            <label>{{ t('auth.username') }}</label>
+            <input v-model="username" type="text" :placeholder="t('auth.usernamePlaceholder')" required autocomplete="username" />
           </div>
           <div class="form-group">
-            <label>Nom affiché</label>
-            <input v-model="displayName" type="text" placeholder="Ton vrai nom ou pseudo" />
+            <label>{{ t('auth.displayName') }}</label>
+            <input v-model="displayName" type="text" :placeholder="t('auth.displayNamePlaceholder')" />
           </div>
           <div class="form-group">
-            <label>Mot de passe</label>
+            <label>{{ t('auth.password') }}</label>
             <input
               v-model="password"
               type="password"
@@ -51,11 +52,11 @@ async function submit() {
           </div>
           <button type="submit" class="btn" :disabled="submitting">
             <i class="fa-solid fa-user-plus"></i>
-            {{ submitting ? 'Création…' : 'Créer ma page' }}
+            {{ submitting ? t('auth.creating') : t('home.create') }}
           </button>
         </form>
         <div class="switch">
-          Déjà un compte ? <router-link to="/login">Connexion</router-link>
+          {{ t('auth.haveAccount') }} <router-link to="/login">{{ t('auth.login') }}</router-link>
         </div>
       </div>
     </div>

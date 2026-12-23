@@ -1,4 +1,5 @@
 <script setup>
+import { t } from '../i18n'
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
@@ -30,17 +31,17 @@ async function submit() {
   <div class="auth-page">
     <div class="box">
       <div class="logo">Tik<span>Links</span></div>
-      <div class="tagline">// crée ta page de liens libres //</div>
+      <div class="tagline">{{ t('auth.tagline') }}</div>
       <div class="card">
-        <div class="card-title">CONNEXION</div>
+        <div class="card-title">{{ t('auth.loginTitle') }}</div>
         <div v-if="auth.error" class="error">{{ auth.error }}</div>
         <form @submit.prevent="submit">
           <div class="form-group">
-            <label>Nom d'utilisateur</label>
-            <input v-model="username" type="text" placeholder="tonpseudo" required autocomplete="username" />
+            <label>{{ t('auth.username') }}</label>
+            <input v-model="username" type="text" :placeholder="t('auth.usernamePlaceholder')" required autocomplete="username" />
           </div>
           <div class="form-group">
-            <label>Mot de passe</label>
+            <label>{{ t('auth.password') }}</label>
             <input
               v-model="password"
               type="password"
@@ -51,11 +52,11 @@ async function submit() {
           </div>
           <button type="submit" class="btn" :disabled="submitting">
             <i class="fa-solid fa-right-to-bracket"></i>
-            {{ submitting ? 'Connexion…' : 'Se connecter' }}
+            {{ submitting ? t('auth.signingIn') : t('auth.signIn') }}
           </button>
         </form>
         <div class="switch">
-          Pas encore de compte ? <router-link to="/register">Créer ma page</router-link>
+          {{ t('auth.noAccount') }} <router-link to="/register">{{ t('home.create') }}</router-link>
         </div>
       </div>
     </div>

@@ -17,14 +17,14 @@ import (
 func (s *server) changePassword(c *gin.Context, m store.Member) {
 	next := c.PostForm("new_password")
 	if len(next) < 8 || len(next) > security.MaxPassword {
-		fail(c, http.StatusBadRequest, "Le nouveau mot de passe doit faire de 8 à 72 caractères.")
+		fail(c, http.StatusBadRequest, "password_length")
 		return
 	}
 	if next != c.PostForm("confirm_password") {
-		fail(c, http.StatusBadRequest, "Les mots de passe ne correspondent pas.")
+		fail(c, http.StatusBadRequest, "password_mismatch")
 		return
 	}
-	if !s.checkPassword(c, m, c.PostForm("current_password"), "Mot de passe actuel incorrect.") {
+	if !s.checkPassword(c, m, c.PostForm("current_password"), "bad_current_password") {
 		return
 	}
 	hash, err := security.HashPassword(next)
@@ -43,7 +43,7 @@ func (s *server) changePassword(c *gin.Context, m store.Member) {
 func (s *server) saveAdminPhoto(c *gin.Context, m store.Member) {
 	photo := strings.TrimSpace(c.PostForm("admin_avatar_url"))
 	if photo != "" && (!security.IsPublicURL(photo) || tooLong(photo, maxURL)) {
-		fail(c, http.StatusBadRequest, "La photo admin doit être une URL http(s).")
+		fail(c, http.StatusBadRequest, "admin_photo_url")
 		return
 	}
 	done(c, s.store.SetAdminAvatar(m.ID, photo))
@@ -61,7 +61,7 @@ func totpSetup(m store.Member) (gin.H, error) {
 // generateTOTP crée une clé ; le mot de passe est exigé si la 2FA est active.
 func (s *server) generateTOTP(c *gin.Context, m store.Member) {
 	if m.TOTPEnabled == 1 &&
-		!s.checkPassword(c, m, c.PostForm("password"), "Mot de passe incorrect pour réinitialiser la 2FA.") {
+		!s.checkPassword(c, m, c.PostForm("password"), "bad_reset_password") {
 		return
 	}
 	secret, err := security.NewTOTPSecret()
@@ -84,10 +84,10 @@ func (s *server) generateTOTP(c *gin.Context, m store.Member) {
 // enableTOTP exige le mot de passe et le code, puis ferme les autres sessions.
 func (s *server) enableTOTP(c *gin.Context, m store.Member) {
 	if m.TOTPSecret == "" {
-		fail(c, http.StatusBadRequest, "Génère d'abord une clé 2FA.")
+		fail(c, http.StatusBadRequest, "totp_missing")
 		return
 	}
-	if !s.checkPassword(c, m, c.PostForm("password"), "Mot de passe incorrect.") || !s.consumeTOTP(c, m) {
+	if !s.checkPassword(c, m, c.PostForm("password"), "bad_password") || !s.consumeTOTP(c, m) {
 		return
 	}
 	enabled, err := s.store.EnableTOTP(m.ID, m.TOTPSecret)
@@ -96,7 +96,7 @@ func (s *server) enableTOTP(c *gin.Context, m store.Member) {
 		return
 	}
 	if !enabled {
-		fail(c, http.StatusConflict, "La clé 2FA a changé. Recommence.")
+		fail(c, http.StatusConflict, "totp_changed")
 		return
 	}
 	token, err := c.Cookie(s.cookieName(c.Request, sessionCookie))
@@ -108,7 +108,7 @@ func (s *server) enableTOTP(c *gin.Context, m store.Member) {
 }
 
 func (s *server) disableTOTP(c *gin.Context, m store.Member) {
-	if !s.checkPassword(c, m, c.PostForm("password"), "Mot de passe incorrect.") {
+	if !s.checkPassword(c, m, c.PostForm("password"), "bad_password") {
 		return
 	}
 	done(c, s.store.SetTOTP(m.ID, "", false))

@@ -1,4 +1,6 @@
 <script setup>
+import { t } from '../i18n'
+import LanguageSwitcher from '../components/LanguageSwitcher.vue'
 import { ref, computed, onMounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
@@ -20,8 +22,29 @@ const localError = ref(null)
 const profileForm = ref({ display_name: '', bio: '', social_url: '', avatar_url: '' })
 
 // Onglet liens
+// Les marques gardent leur nom, les autres icônes sont traduites.
+const iconKeys = {
+  'link': 'icons.link',
+  'mobile-screen': 'icons.mobile',
+  'music': 'icons.music',
+  'camera': 'icons.camera',
+  'film': 'icons.film',
+  'comment': 'icons.comment',
+  'globe': 'icons.globe',
+  'bag-shopping': 'icons.shop',
+  'gamepad': 'icons.games',
+  'envelope': 'icons.mail',
+  'microphone': 'icons.microphone',
+  'tv': 'icons.tv',
+  'star': 'icons.star',
+  'lightbulb': 'icons.idea',
+  'headphones': 'icons.headphones',
+  'palette': 'icons.palette',
+  'dollar-sign': 'icons.money',
+}
 function iconName(icon) {
-  return icon.split(' fa-').pop().replaceAll('-', ' ')
+  const name = icon.split(' fa-').pop()
+  return Object.hasOwn(iconKeys, name) ? iconKeys[name] : name.replaceAll('-', ' ')
 }
 
 const linkForm = ref({ title: '', url: '', icon: 'fa-solid fa-link' })
@@ -51,8 +74,8 @@ const otherIcons = [
   'fa-brands fa-creative-commons',
 ]
 const iconGroups = [
-  { label: 'Fediverse et AT Protocol', items: networks },
-  { label: 'Autres', items: otherIcons.map((icon) => ({ icon, name: iconName(icon) })) },
+  { label: 'icons.group', items: networks },
+  { label: 'icons.other', items: otherIcons.map((icon) => ({ icon, name: iconName(icon) })) },
 ]
 
 // Onglet vidéos
@@ -62,10 +85,10 @@ const videoForm = ref({ video_url: '', caption: '', thumbnail_url: '' })
 const templates = [
   { key: 'cyberpunk', name: 'CyberPunk', icon: 'fa-solid fa-wand-magic-sparkles', bg: '#0a0a0f', border: '#00ffff', text: '#00ffff' },
   { key: 'punk', name: 'Punk', icon: 'fa-solid fa-guitar', bg: '#111', border: '#ff1414', text: '#fff' },
-  { key: 'artiste', name: 'Artiste', icon: 'fa-solid fa-palette', bg: '#1a1008', border: '#d4a017', text: '#f0d080' },
+  { key: 'artiste', name: 'theme.artist', icon: 'fa-solid fa-palette', bg: '#1a1008', border: '#d4a017', text: '#f0d080' },
   { key: 'vaporwave', name: 'Vaporwave', icon: 'fa-solid fa-sun', bg: '#1a0933', border: '#ff78dc', text: '#ffe4f7' },
-  { key: 'minimaliste', name: 'Minimaliste', icon: 'fa-solid fa-square', bg: '#f5f5f0', border: '#222', text: '#111' },
-  { key: 'custom', name: 'Perso', icon: 'fa-solid fa-sliders', bg: '#101018', border: '#ffffff', text: '#ffffff' },
+  { key: 'minimaliste', name: 'theme.minimalist', icon: 'fa-solid fa-square', bg: '#f5f5f0', border: '#222', text: '#111' },
+  { key: 'custom', name: 'theme.custom', icon: 'fa-solid fa-sliders', bg: '#101018', border: '#ffffff', text: '#ffffff' },
 ]
 const themeForm = ref({ template: 'cyberpunk', custom_bg_image: '' })
 const adminPhoto = ref('')
@@ -149,10 +172,10 @@ const saveAdminPhoto = () => run(() => api.saveAdminPhoto(adminPhoto.value.trim(
 async function copyPublicUrl() {
   try {
     await navigator.clipboard.writeText(auth.publicUrl)
-    copyStatus.value = 'Copié dans le presse-papiers.'
+    copyStatus.value = 'admin.copied'
   } catch {
     // L'API est indisponible hors HTTPS.
-    copyStatus.value = 'Copie impossible, sélectionne le texte manuellement.'
+    copyStatus.value = 'admin.copyFailed'
   }
 }
 
@@ -222,7 +245,7 @@ const resetTotp = () =>
   })
 
 const disableTotp = (password) =>
-  ask('Désactiver la double authentification ?', () => run(() => api.disableTotp(password)))
+  ask('account.totpConfirmDisable', () => run(() => api.disableTotp(password)))
 
 // Les actions destructrices passent par une confirmation intégrée.
 function ask(message, action) {
@@ -251,6 +274,7 @@ async function logout() {
     <div class="topbar">
       <div class="logo">Tik<span>Links</span></div>
       <div class="topbar-right">
+        <LanguageSwitcher />
         <span class="user-chip">
           <span class="user-avatar">
             <i v-if="!auth.member?.admin_avatar_url" class="fa-solid fa-user"></i>
@@ -259,7 +283,7 @@ async function logout() {
           <span class="user-name">@{{ auth.member?.username }}</span>
         </span>
         <button class="btn btn-ghost btn-sm" @click="logout">
-          <i class="fa-solid fa-right-from-bracket"></i> Déconnexion
+          <i class="fa-solid fa-right-from-bracket"></i> {{ t('admin.logout') }}
         </button>
       </div>
     </div>
@@ -267,93 +291,93 @@ async function logout() {
     <div class="main">
       <div class="sidebar">
         <a class="nav-item" :class="{ active: tab === 'profile' }" @click.prevent="setTab('profile')" href="#">
-          <span class="nav-icon"><i class="fa-solid fa-user"></i></span> Profil
+          <span class="nav-icon"><i class="fa-solid fa-user"></i></span> {{ t('admin.profile') }}
         </a>
         <a class="nav-item" :class="{ active: tab === 'links' }" @click.prevent="setTab('links')" href="#">
-          <span class="nav-icon"><i class="fa-solid fa-link"></i></span> Liens
+          <span class="nav-icon"><i class="fa-solid fa-link"></i></span> {{ t('admin.links') }}
         </a>
         <a class="nav-item" :class="{ active: tab === 'videos' }" @click.prevent="setTab('videos')" href="#">
-          <span class="nav-icon"><i class="fa-solid fa-music"></i></span> Vidéos
+          <span class="nav-icon"><i class="fa-solid fa-music"></i></span> {{ t('admin.videos') }}
         </a>
         <a class="nav-item" :class="{ active: tab === 'theme' }" @click.prevent="setTab('theme')" href="#">
-          <span class="nav-icon"><i class="fa-solid fa-palette"></i></span> Thème
+          <span class="nav-icon"><i class="fa-solid fa-palette"></i></span> {{ t('admin.theme') }}
         </a>
         <a class="nav-item" :class="{ active: tab === 'account' }" @click.prevent="setTab('account')" href="#">
-          <span class="nav-icon"><i class="fa-solid fa-shield-halved"></i></span> Compte
+          <span class="nav-icon"><i class="fa-solid fa-shield-halved"></i></span> {{ t('admin.account') }}
         </a>
         <a :href="auth.publicUrl" target="_blank" class="preview-btn">
-          <i class="fa-solid fa-eye"></i> Voir ma page
+          <i class="fa-solid fa-eye"></i> {{ t('admin.viewPage') }}
         </a>
       </div>
 
       <div class="content">
         <div v-if="saved" class="alert-success">
-          <i class="fa-solid fa-check"></i> Modifications sauvegardées !
+          <i class="fa-solid fa-check"></i> {{ t('admin.saved') }}
         </div>
         <div v-if="localError" class="error">{{ localError }}</div>
 
         <div class="url-display">
           <span class="url-text">{{ auth.publicUrl }}</span>
           <button type="button" class="btn btn-ghost btn-sm" @click="copyPublicUrl">
-            <i class="fa-regular fa-copy"></i> Copier
+            <i class="fa-regular fa-copy"></i> {{ t('admin.copy') }}
           </button>
-          <span aria-live="polite">{{ copyStatus }}</span>
+          <span aria-live="polite">{{ copyStatus && t(copyStatus) }}</span>
         </div>
 
         <!-- PROFIL -->
         <template v-if="tab === 'profile'">
-          <div class="page-title">Mon Profil</div>
-          <div class="page-sub">Personnalise les infos de ta page publique</div>
+          <div class="page-title">{{ t('profile.title') }}</div>
+          <div class="page-sub">{{ t('profile.sub') }}</div>
           <form @submit.prevent="saveProfile">
             <div class="card">
-              <div class="card-title">INFORMATIONS</div>
+              <div class="card-title">{{ t('profile.info') }}</div>
               <div class="form-row">
                 <div class="form-group">
-                  <label>Nom affiché</label>
-                  <input v-model="profileForm.display_name" type="text" placeholder="Ton nom ou pseudo" />
+                  <label>{{ t('auth.displayName') }}</label>
+                  <input v-model="profileForm.display_name" type="text" :placeholder="t('auth.displayNamePlaceholder')" />
                 </div>
                 <div class="form-group">
-                  <label>Lien de ton profil</label>
+                  <label>{{ t('profile.url') }}</label>
                   <input
                     v-model="profileForm.social_url"
                     type="url"
-                    placeholder="https://mastodon.social/@moi"
+                    :placeholder="t('profile.urlPlaceholder')"
                   />
                 </div>
               </div>
               <div class="form-group">
-                <label>Bio</label>
-                <textarea v-model="profileForm.bio" placeholder="Décris-toi en quelques mots..."></textarea>
+                <label>{{ t('profile.bio') }}</label>
+                <textarea v-model="profileForm.bio" :placeholder="t('profile.bioPlaceholder')"></textarea>
               </div>
               <div class="form-group">
-                <label>URL Photo de profil</label>
+                <label>{{ t('profile.avatar') }}</label>
                 <input v-model="profileForm.avatar_url" type="url" placeholder="https://..." />
               </div>
             </div>
             <button type="submit" class="btn btn-primary" :disabled="busy">
-              <i class="fa-solid fa-floppy-disk"></i> Sauvegarder le profil
+              <i class="fa-solid fa-floppy-disk"></i> {{ t('profile.save') }}
             </button>
           </form>
         </template>
 
         <!-- LIENS -->
         <template v-else-if="tab === 'links'">
-          <div class="page-title">Mes Liens</div>
-          <div class="page-sub">Ajoute et gère tes liens personnalisés</div>
+          <div class="page-title">{{ t('links.title') }}</div>
+          <div class="page-sub">{{ t('links.sub') }}</div>
 
           <div class="stats-row">
-            <div class="stat-card"><div class="stat-num">{{ stats.total }}</div><div class="stat-label">Liens totaux</div></div>
-            <div class="stat-card"><div class="stat-num">{{ stats.active }}</div><div class="stat-label">Actifs</div></div>
-            <div class="stat-card"><div class="stat-num">{{ stats.hidden }}</div><div class="stat-label">Masqués</div></div>
+            <div class="stat-card"><div class="stat-num">{{ stats.total }}</div><div class="stat-label">{{ t('links.total') }}</div></div>
+            <div class="stat-card"><div class="stat-num">{{ stats.active }}</div><div class="stat-label">{{ t('links.active') }}</div></div>
+            <div class="stat-card"><div class="stat-num">{{ stats.hidden }}</div><div class="stat-label">{{ t('links.hidden') }}</div></div>
           </div>
 
           <div class="card">
-            <div class="card-title">AJOUTER UN LIEN</div>
+            <div class="card-title">{{ t('links.addTitle') }}</div>
             <form @submit.prevent="submitLink">
               <div class="form-row">
                 <div class="form-group">
-                  <label>Titre</label>
-                  <input v-model="linkForm.title" type="text" placeholder="Mon lien" required />
+                  <label>{{ t('links.name') }}</label>
+                  <input v-model="linkForm.title" type="text" :placeholder="t('links.namePlaceholder')" required />
                 </div>
                 <div class="form-group">
                   <label>URL</label>
@@ -361,9 +385,9 @@ async function logout() {
                 </div>
               </div>
               <div class="form-group">
-                <label>Icône</label>
+                <label>{{ t('links.icon') }}</label>
                 <div v-for="group in iconGroups" :key="group.label" class="icon-group">
-                  <span class="icon-group-label">{{ group.label }}</span>
+                  <span class="icon-group-label">{{ t(group.label) }}</span>
                   <div class="icon-picker">
                     <button
                       v-for="item in group.items"
@@ -371,8 +395,8 @@ async function logout() {
                       type="button"
                       class="icon-btn"
                       :class="{ active: linkForm.icon === item.icon }"
-                      :title="item.name"
-                      :aria-label="item.name"
+                      :title="t(item.name)"
+                      :aria-label="t(item.name)"
                       :aria-pressed="linkForm.icon === item.icon"
                       @click="linkForm.icon = item.icon"
                     >
@@ -382,12 +406,12 @@ async function logout() {
                   </div>
                 </div>
               </div>
-              <button type="submit" class="btn btn-primary" :disabled="busy">+ Ajouter le lien</button>
+              <button type="submit" class="btn btn-primary" :disabled="busy">{{ t('links.add') }}</button>
             </form>
           </div>
 
           <div v-if="auth.links.length" class="card">
-            <div class="card-title">MES LIENS ({{ auth.links.length }})</div>
+            <div class="card-title">{{ t('links.list', { count: auth.links.length }) }}</div>
             <ul class="links-list">
               <li v-for="link in auth.links" :key="link.id" class="link-row">
                 <span class="link-row-icon">
@@ -397,16 +421,16 @@ async function logout() {
                 <div class="link-row-info">
                   <div class="link-row-title">{{ link.title }}</div>
                   <div class="link-row-url">{{ link.url }}</div>
-                  <div v-if="link.invalid" class="error">Adresse non valide : ce lien n'est pas affiché sur ta page.</div>
+                  <div v-if="link.invalid" class="error">{{ t('links.invalid') }}</div>
                 </div>
                 <span class="badge" :class="link.active === 1 ? 'badge-on' : 'badge-off'">
                   {{ link.active === 1 ? 'ON' : 'OFF' }}
                 </span>
                 <div class="link-row-actions">
-                  <button class="btn btn-ghost btn-sm" @click="linkAction(() => auth.toggleLink(link.id))">
+                  <button class="btn btn-ghost btn-sm" :title="t('links.toggle')" :aria-label="t('links.toggle')" @click="linkAction(() => auth.toggleLink(link.id))">
                     <i class="fa-solid" :class="link.active === 1 ? 'fa-eye-slash' : 'fa-eye'"></i>
                   </button>
-                  <button class="btn btn-danger btn-sm" @click="ask('Supprimer ce lien ?', () => linkAction(() => auth.deleteLink(link.id)))">
+                  <button class="btn btn-danger btn-sm" :title="t('links.delete')" :aria-label="t('links.delete')" @click="ask('links.confirmDelete', () => linkAction(() => auth.deleteLink(link.id)))">
                     <i class="fa-solid fa-trash"></i>
                   </button>
                 </div>
@@ -414,63 +438,65 @@ async function logout() {
             </ul>
           </div>
           <div v-else class="empty-state">
-            <i class="fa-solid fa-link"></i> Aucun lien pour l'instant. Ajoute ton premier lien ci-dessus !
+            <i class="fa-solid fa-link"></i> {{ t('links.empty') }}
           </div>
         </template>
 
         <!-- VIDÉOS -->
         <template v-else-if="tab === 'videos'">
-          <div class="page-title">Mes Vidéos</div>
+          <div class="page-title">{{ t('videos.title') }}</div>
           <div class="page-sub">
-            Réseaux sociaux libres uniquement : PeerTube, Odysee, Mastodon, Pixelfed, Internet Archive…
+            {{ t('videos.sub') }}
           </div>
 
           <div class="card">
-            <div class="card-title">AJOUTER UNE VIDÉO</div>
+            <div class="card-title">{{ t('videos.addTitle') }}</div>
             <form @submit.prevent="submitVideo">
               <div class="form-group">
-                <label>URL de la vidéo</label>
+                <label>{{ t('videos.url') }}</label>
                 <input
                   v-model="videoForm.video_url"
                   type="url"
-                  placeholder="https://peertube.exemple.fr/w/identifiant"
+                  :placeholder="t('videos.urlPlaceholder')"
                   required
                 />
               </div>
               <div class="form-row">
                 <div class="form-group">
-                  <label>Légende (optionnel)</label>
-                  <input v-model="videoForm.caption" type="text" placeholder="Ma meilleure vidéo" />
+                  <label>{{ t('videos.caption') }}</label>
+                  <input v-model="videoForm.caption" type="text" :placeholder="t('videos.captionPlaceholder')" />
                 </div>
                 <div class="form-group">
-                  <label>URL de la vignette (optionnel)</label>
+                  <label>{{ t('videos.thumb') }}</label>
                   <input
                     v-model="videoForm.thumbnail_url"
                     type="url"
-                    placeholder="https://…/vignette.jpg"
+                    :placeholder="t('videos.thumbPlaceholder')"
                   />
                 </div>
               </div>
               <button type="submit" class="btn btn-primary" :disabled="busy">
-                <i class="fa-solid fa-plus"></i> Ajouter la vidéo
+                <i class="fa-solid fa-plus"></i> {{ t('videos.add') }}
               </button>
             </form>
           </div>
 
           <div class="card">
-            <div class="card-title">VIDÉOS ENREGISTRÉES ({{ auth.videos.length }})</div>
+            <div class="card-title">{{ t('videos.list', { count: auth.videos.length }) }}</div>
             <ul v-if="auth.videos.length" class="links-list">
               <li v-for="video in auth.videos" :key="video.id" class="link-row">
                 <span class="link-row-icon"><i class="fa-solid fa-film"></i></span>
                 <div class="link-row-info">
-                  <div class="link-row-title">{{ video.caption || 'Vidéo' }}</div>
+                  <div class="link-row-title">{{ video.caption || t('public.video') }}</div>
                   <div class="link-row-url">{{ video.video_url }}</div>
                 </div>
                 <div class="link-row-actions">
                   <button
                     class="btn btn-danger btn-sm"
+                    :title="t('links.delete')"
+                    :aria-label="t('links.delete')"
                     :disabled="busy"
-                    @click="ask('Supprimer cette vidéo ?', () => removeVideo(video.id))"
+                    @click="ask('videos.confirmDelete', () => removeVideo(video.id))"
                   >
                     <i class="fa-solid fa-trash"></i>
                   </button>
@@ -478,18 +504,18 @@ async function logout() {
               </li>
             </ul>
             <div v-else class="empty-state">
-              <i class="fa-solid fa-film"></i> Aucune vidéo pour l'instant.
+              <i class="fa-solid fa-film"></i> {{ t('videos.empty') }}
             </div>
           </div>
         </template>
 
         <!-- THÈME -->
         <template v-else-if="tab === 'theme'">
-          <div class="page-title">Thème de ma page</div>
-          <div class="page-sub">Choisis le style visuel appliqué partout</div>
+          <div class="page-title">{{ t('theme.title') }}</div>
+          <div class="page-sub">{{ t('theme.sub') }}</div>
           <form @submit.prevent="saveTheme">
             <div class="card">
-              <div class="card-title">CHOISIR UN TEMPLATE</div>
+              <div class="card-title">{{ t('theme.choose') }}</div>
               <div class="template-grid">
                 <label
                   v-for="tpl in templates"
@@ -500,106 +526,105 @@ async function logout() {
                 >
                   <input v-model="themeForm.template" type="radio" :value="tpl.key" />
                   <div class="tpl-icon"><i :class="tpl.icon"></i></div>
-                  <div class="tpl-name" :style="{ color: tpl.text }">{{ tpl.name }}</div>
+                  <div class="tpl-name" :style="{ color: tpl.text }">{{ t(tpl.name) }}</div>
                 </label>
               </div>
             </div>
             <div v-if="themeForm.template === 'custom'" class="card">
-              <div class="card-title">COULEURS PERSONNALISÉES</div>
+              <div class="card-title">{{ t('theme.colors') }}</div>
               <div class="form-row">
                 <div v-for="color in customColors" :key="color.key" class="form-group">
-                  <label :for="color.key">{{ color.label }}</label>
+                  <label :for="color.key">{{ t(color.label) }}</label>
                   <input :id="color.key" v-model="themeForm[color.key]" type="color" />
                 </div>
               </div>
               <div class="form-group">
-                <label for="bg-image">URL de l'image de fond (optionnel)</label>
+                <label for="bg-image">{{ t('theme.bgImage') }}</label>
                 <input id="bg-image" v-model="themeForm.custom_bg_image" type="url" placeholder="https://..." />
               </div>
             </div>
             <button type="submit" class="btn btn-primary" :disabled="busy">
-              <i class="fa-solid fa-palette"></i> Appliquer le thème
+              <i class="fa-solid fa-palette"></i> {{ t('theme.apply') }}
             </button>
           </form>
         </template>
 
         <!-- COMPTE -->
         <template v-else-if="tab === 'account'">
-          <div class="page-title">Mon compte</div>
-          <div class="page-sub">Mot de passe et double authentification</div>
+          <div class="page-title">{{ t('account.title') }}</div>
+          <div class="page-sub">{{ t('account.sub') }}</div>
 
           <div class="card">
-            <div class="card-title">PHOTO DE L'ADMINISTRATION</div>
+            <div class="card-title">{{ t('account.photoTitle') }}</div>
             <form @submit.prevent="saveAdminPhoto">
               <div class="form-group">
-                <label for="admin-photo">URL de la photo</label>
+                <label for="admin-photo">{{ t('account.photoUrl') }}</label>
                 <input id="admin-photo" v-model="adminPhoto" type="url" placeholder="https://..." />
               </div>
               <button type="submit" class="btn btn-primary" :disabled="busy">
-                <i class="fa-solid fa-floppy-disk"></i> Enregistrer la photo
+                <i class="fa-solid fa-floppy-disk"></i> {{ t('account.photoSave') }}
               </button>
             </form>
           </div>
 
           <div class="card">
-            <div class="card-title">CHANGER LE MOT DE PASSE</div>
+            <div class="card-title">{{ t('account.passwordTitle') }}</div>
             <form @submit.prevent="changePassword">
               <div class="form-row">
                 <div class="form-group">
-                  <label>Mot de passe actuel</label>
+                  <label>{{ t('account.current') }}</label>
                   <input v-model="passwordForm.current_password" type="password" required autocomplete="current-password" />
                 </div>
                 <div class="form-group">
-                  <label>Nouveau mot de passe</label>
+                  <label>{{ t('account.new') }}</label>
                   <input v-model="passwordForm.new_password" type="password" required minlength="8" autocomplete="new-password" />
                 </div>
               </div>
               <div class="form-group">
-                <label>Confirmer le nouveau mot de passe</label>
+                <label>{{ t('account.confirm') }}</label>
                 <input v-model="passwordForm.confirm_password" type="password" required minlength="8" autocomplete="new-password" />
               </div>
               <button type="submit" class="btn btn-primary" :disabled="busy">
-                <i class="fa-solid fa-key"></i> Mettre à jour
+                <i class="fa-solid fa-key"></i> {{ t('account.update') }}
               </button>
             </form>
           </div>
 
           <div class="card">
-            <div class="card-title">DOUBLE AUTHENTIFICATION TOTP</div>
+            <div class="card-title">{{ t('account.totpTitle') }}</div>
             <template v-if="totpEnabled">
-              <div class="alert-success"><i class="fa-solid fa-shield-halved"></i> La double authentification est active.</div>
+              <div class="alert-success"><i class="fa-solid fa-shield-halved"></i> {{ t('account.totpOn') }}</div>
               <form @submit.prevent="disableTotp($event.target.password.value)">
                 <div class="form-group">
-                  <label>Mot de passe pour désactiver</label>
+                  <label>{{ t('account.totpDisablePassword') }}</label>
                   <input name="password" type="password" required autocomplete="current-password" />
                 </div>
                 <button type="submit" class="btn btn-danger" :disabled="busy">
-                  <i class="fa-solid fa-lock-open"></i> Désactiver la 2FA
+                  <i class="fa-solid fa-lock-open"></i> {{ t('account.totpDisable') }}
                 </button>
               </form>
               <form style="margin-top: 16px" @submit.prevent="resetTotp">
                 <div class="form-group">
-                  <label for="totp-reset">Mot de passe pour réinitialiser la clé</label>
+                  <label for="totp-reset">{{ t('account.totpResetPassword') }}</label>
                   <input id="totp-reset" v-model="totpPassword" type="password" required autocomplete="current-password" />
                 </div>
                 <button type="submit" class="btn btn-ghost" :disabled="busy">
-                  <i class="fa-solid fa-rotate"></i> Réinitialiser la clé
+                  <i class="fa-solid fa-rotate"></i> {{ t('account.totpReset') }}
                 </button>
               </form>
             </template>
             <template v-else>
               <button v-if="!totpSecret" class="btn btn-primary" :disabled="busy" @click="generateTotp">
-                <i class="fa-solid fa-shield-halved"></i> Générer une clé 2FA
+                <i class="fa-solid fa-shield-halved"></i> {{ t('account.totpGenerate') }}
               </button>
               <template v-else>
-                <img class="totp-qr" :src="auth.totpSetup.qr" alt="QR code TOTP" width="180" height="180" />
+                <img class="totp-qr" :src="auth.totpSetup.qr" :alt="t('account.totpQr')" width="180" height="180" />
                 <div class="totp-help">
-                  Scanne ce QR code avec Aegis, Bitwarden, 1Password ou une autre application TOTP.
-                  Secret : <code>{{ totpSecret }}</code>
+                  {{ t('account.totpScan') }} <code>{{ totpSecret }}</code>
                 </div>
                 <form @submit.prevent="enableTotp">
                   <div class="form-group">
-                    <label>Code 6 chiffres de l'application</label>
+                    <label>{{ t('account.totpAppCode') }}</label>
                     <input
                       v-model="totpCode"
                       type="text"
@@ -611,15 +636,15 @@ async function logout() {
                     />
                   </div>
                   <div class="form-group">
-                    <label for="enable-password">Mot de passe</label>
+                    <label for="enable-password">{{ t('auth.password') }}</label>
                     <input id="enable-password" v-model="enablePassword" type="password" required autocomplete="current-password" />
                   </div>
                   <button type="submit" class="btn btn-primary" :disabled="busy">
-                    <i class="fa-solid fa-check"></i> Activer la 2FA
+                    <i class="fa-solid fa-check"></i> {{ t('account.totpEnable') }}
                   </button>
                 </form>
                 <button class="btn btn-ghost" style="margin-top: 12px" :disabled="busy" @click="generateTotp">
-                  <i class="fa-solid fa-rotate"></i> Regénérer une clé
+                  <i class="fa-solid fa-rotate"></i> {{ t('account.totpRegenerate') }}
                 </button>
               </template>
             </template>
@@ -629,10 +654,10 @@ async function logout() {
     </div>
     <div v-if="pending" class="modal-backdrop" @click.self="pending = null" @keydown.esc="pending = null">
       <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-text">
-        <p id="confirm-text">{{ pending.message }}</p>
+        <p id="confirm-text">{{ t(pending.message) }}</p>
         <div class="modal-actions">
-          <button type="button" class="btn btn-ghost" autofocus @click="pending = null">Annuler</button>
-          <button type="button" class="btn btn-danger" @click="confirmPending">Confirmer</button>
+          <button type="button" class="btn btn-ghost" autofocus @click="pending = null">{{ t('common.cancel') }}</button>
+          <button type="button" class="btn btn-danger" @click="confirmPending">{{ t('common.confirm') }}</button>
         </div>
       </div>
     </div>

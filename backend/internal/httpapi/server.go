@@ -93,13 +93,13 @@ func (s *server) guard(c *gin.Context) {
 	c.Header("Cache-Control", "no-store")
 	if c.Request.Method == http.MethodPost {
 		if c.GetHeader(csrfHeader) != "1" || !s.sameOrigin(c.Request) {
-			fail(c, http.StatusForbidden, "Requête refusée.")
+			fail(c, http.StatusForbidden, "forbidden")
 			c.Abort()
 			return
 		}
 		c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, maxBody)
 		if err := c.Request.ParseForm(); err != nil {
-			fail(c, http.StatusRequestEntityTooLarge, "Requête invalide ou trop volumineuse.")
+			fail(c, http.StatusRequestEntityTooLarge, "bad_request")
 			c.Abort()
 			return
 		}
@@ -128,14 +128,48 @@ func (s *server) secureCookies(r *http.Request) bool {
 		strings.HasPrefix(s.cfg.SiteURL, "https://")
 }
 
-func fail(c *gin.Context, status int, message string) {
-	c.JSON(status, gin.H{"error": message})
+// errorMessages : un code stable par erreur, que l'interface traduit.
+// Le texte français reste la valeur de repli.
+var errorMessages = map[string]string{
+	"session_expired":        "Session expirée.",
+	"too_many":               "Trop de tentatives. Réessaie plus tard.",
+	"bad_credentials_format": "Pseudo 3-32 caractères (lettres, chiffres, . _ -), mot de passe de 8 à 72 caractères.",
+	"username_taken":         "Nom d'utilisateur déjà pris.",
+	"bad_login":              "Identifiants incorrects.",
+	"totp_expired":           "Session 2FA expirée.",
+	"bad_code":               "Code 2FA invalide.",
+	"password_length":        "Le nouveau mot de passe doit faire de 8 à 72 caractères.",
+	"password_mismatch":      "Les mots de passe ne correspondent pas.",
+	"bad_current_password":   "Mot de passe actuel incorrect.",
+	"admin_photo_url":        "La photo admin doit être une URL http(s).",
+	"bad_reset_password":     "Mot de passe incorrect pour réinitialiser la 2FA.",
+	"totp_missing":           "Génère d'abord une clé 2FA.",
+	"bad_password":           "Mot de passe incorrect.",
+	"totp_changed":           "La clé 2FA a changé. Recommence.",
+	"forbidden":              "Requête refusée.",
+	"bad_request":            "Requête invalide ou trop volumineuse.",
+	"internal":               "Erreur interne.",
+	"not_found":              "Page introuvable.",
+	"profile_too_long":       "Nom affiché ou bio trop long.",
+	"profile_url":            "Le lien du profil doit commencer par http:// ou https://.",
+	"avatar_url":             "L'avatar doit être une URL http(s).",
+	"background_url":         "L'image de fond doit être une URL http(s) valide et sécurisée.",
+	"bad_number":             "Valeur numérique invalide.",
+	"link_title":             "Titre obligatoire (200 caractères au plus).",
+	"link_url":               "URL invalide. Utilise http(s), mailto ou tel.",
+	"video_url":              "URL refusée : seules les vidéos de réseaux sociaux libres sont acceptées (PeerTube, Odysee, Mastodon, Pixelfed…).",
+	"video_fields":           "Légende trop longue ou URL de vignette invalide.",
+	"limit":                  "Limite atteinte : supprime un élément avant d'en ajouter.",
+}
+
+func fail(c *gin.Context, status int, code string) {
+	c.JSON(status, gin.H{"error": errorMessages[code], "code": code})
 }
 
 // internal journalise la cause et répond sans la divulguer.
 func internal(c *gin.Context, err error) {
 	log.Printf("erreur sur %s : %v", c.FullPath(), err)
-	fail(c, http.StatusInternalServerError, "Erreur interne.")
+	fail(c, http.StatusInternalServerError, "internal")
 }
 
 func done(c *gin.Context, err error) {

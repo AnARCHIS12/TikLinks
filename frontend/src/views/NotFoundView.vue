@@ -1,12 +1,13 @@
 <script setup>
+import { t } from '../i18n'
 </script>
 
 <template>
   <div class="not-found">
     <div class="logo">Tik<span>Links</span></div>
-    <h1>Page introuvable</h1>
-    <p>Cette page n'existe pas ou a été supprimée.</p>
-    <router-link to="/">Retour à l'accueil</router-link>
+    <h1>{{ t('notFound.title') }}</h1>
+    <p>{{ t('notFound.text') }}</p>
+    <router-link to="/">{{ t('notFound.back') }}</router-link>
   </div>
 </template>
 

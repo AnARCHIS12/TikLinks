@@ -41,3 +41,21 @@ a {
   margin-bottom: 16px;
   font-size: 0.85rem;
 }
+
+.lang-float {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 5;
+  color: #fff;
+  background: rgba(10, 10, 15, 0.85);
+  border-radius: 999px;
+  padding: 4px;
+}
+
+/* La barre passe à la ligne et les pages laissent la place au sélecteur. */
+@media (max-width: 640px) {
+  .topbar { flex-wrap: wrap; gap: 8px; height: auto !important; }
+  .topbar .topbar-right { flex-wrap: wrap; }
+  .public .container { padding-top: 60px !important; }
+}

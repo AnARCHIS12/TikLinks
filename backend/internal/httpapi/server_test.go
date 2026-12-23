@@ -9,7 +9,9 @@ import (
 	"net/http/cookiejar"
 	"net/http/httptest"
 	"net/url"
+	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"sync"
 	"testing"
@@ -367,5 +369,28 @@ func TestLinkLimitHoldsUnderConcurrency(t *testing.T) {
 	group.Wait()
 	if links, _ := db.Links(1); len(links) != 3 {
 		t.Fatalf("%d liens au lieu de 3", len(links))
+	}
+}
+
+// Chaque code envoyé par fail doit avoir un texte de repli.
+func TestErrorCodesHaveMessages(t *testing.T) {
+	files, err := filepath.Glob("*.go")
+	if err != nil {
+		t.Fatal(err)
+	}
+	pattern := regexp.MustCompile(`(?:fail\(c, http\.Status\w+, |checkPassword\(c, m, c\.PostForm\("\w+"\), |return )"([a-z_]+)"(?:\n|\))`)
+	for _, file := range files {
+		if strings.HasSuffix(file, "_test.go") || file == "spa.go" {
+			continue
+		}
+		source, err := os.ReadFile(file)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, match := range pattern.FindAllStringSubmatch(string(source), -1) {
+			if errorMessages[match[1]] == "" {
+				t.Errorf("%s : code sans message %q", file, match[1])
+			}
+		}
 	}
 }

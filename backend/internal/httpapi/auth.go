@@ -35,7 +35,7 @@ func (s *server) auth(next memberHandler) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		member, err := s.sessionMember(c, sessionCookie, false)
 		if errors.Is(err, store.ErrNotFound) {
-			fail(c, http.StatusUnauthorized, "Session expirée.")
+			fail(c, http.StatusUnauthorized, "session_expired")
 			return
 		}
 		if err != nil {
@@ -115,7 +115,7 @@ func (s *server) allow(c *gin.Context, key, action string, limit int, window tim
 		return false
 	}
 	if !ok {
-		fail(c, http.StatusTooManyRequests, "Trop de tentatives. Réessaie plus tard.")
+		fail(c, http.StatusTooManyRequests, "too_many")
 	}
 	return ok
 }
@@ -147,7 +147,7 @@ func (s *server) register(c *gin.Context) {
 		display = username
 	}
 	if !security.ValidUsername(username) || len(password) < 8 || len(password) > security.MaxPassword || tooLong(display, maxName) {
-		fail(c, http.StatusBadRequest, "Pseudo 3-32 caractères (lettres, chiffres, . _ -), mot de passe de 8 à 72 caractères.")
+		fail(c, http.StatusBadRequest, "bad_credentials_format")
 		return
 	}
 	if !s.allow(c, "register_ip_"+clientKey(c), "register", maxAttempts, time.Hour) {
@@ -160,7 +160,7 @@ func (s *server) register(c *gin.Context) {
 	}
 	id, err := s.store.CreateMember(username, hash, display)
 	if errors.Is(err, store.ErrTaken) {
-		fail(c, http.StatusBadRequest, "Nom d'utilisateur déjà pris.")
+		fail(c, http.StatusBadRequest, "username_taken")
 		return
 	}
 	if err == nil {
@@ -196,7 +196,7 @@ func (s *server) login(c *gin.Context) {
 		return
 	}
 	if !security.VerifyPassword(c.PostForm("password"), member.Password) || member.ID == 0 {
-		fail(c, http.StatusUnauthorized, "Identifiants incorrects.")
+		fail(c, http.StatusUnauthorized, "bad_login")
 		return
 	}
 	// Seuls les échecs pèsent sur les compteurs partagés.
@@ -228,7 +228,7 @@ func (s *server) finishLogin(c *gin.Context, member store.Member) {
 func (s *server) verifyTOTP(c *gin.Context) {
 	member, err := s.sessionMember(c, pendingCookie, true)
 	if errors.Is(err, store.ErrNotFound) {
-		fail(c, http.StatusUnauthorized, "Session 2FA expirée.")
+		fail(c, http.StatusUnauthorized, "totp_expired")
 		return
 	}
 	if err != nil {
@@ -236,7 +236,7 @@ func (s *server) verifyTOTP(c *gin.Context) {
 		return
 	}
 	if member.TOTPEnabled != 1 {
-		fail(c, http.StatusUnauthorized, "Session 2FA expirée.")
+		fail(c, http.StatusUnauthorized, "totp_expired")
 		return
 	}
 	if !s.consumeTOTP(c, member) {
@@ -265,7 +265,7 @@ func (s *server) consumeTOTP(c *gin.Context, m store.Member) bool {
 		valid = fresh
 	}
 	if !valid {
-		fail(c, http.StatusUnauthorized, "Code 2FA invalide.")
+		fail(c, http.StatusUnauthorized, "bad_code")
 		return false
 	}
 	if err := s.store.ClearAttempts(key, "totp"); err != nil {

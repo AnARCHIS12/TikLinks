@@ -1,3 +1,5 @@
+import { t } from '../i18n'
+
 // Client API : toutes les requêtes passent par fetch avec les cookies de session.
 async function request(path, { method = 'GET', body = null } = {}) {
   const options = {
@@ -22,8 +24,11 @@ async function request(path, { method = 'GET', body = null } = {}) {
   }
 
   if (!response.ok) {
-    const message = data && data.error ? data.error : 'Erreur réseau.'
-    throw new Error(message)
+    // Le serveur donne un code, traduit ici ; son texte sert de repli.
+    const key = data?.code ? `errors.${data.code}` : ''
+    const translated = key ? t(key) : ''
+    const fallback = data?.error || t('errors.network')
+    throw new Error(translated && translated !== key ? translated : fallback)
   }
 
   return data

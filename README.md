@@ -4,10 +4,9 @@
   <img src="docs/assets/logo.png" alt="TikLinks" width="320">
 </p>
 
-> Memgastigata ligopaĝo orientita al liberaj retoj: Go-servilo, Vue 3-interfaco, SQLite-datumbazo.<br>
-> La interfaco mem estas ankoraŭ nur en la franca.
+> Memgastigata ligopaĝo orientita al liberaj retoj: Go-servilo, Vue 3-interfaco, SQLite-datumbazo.
 
-![statut](docs/assets/badges/statut-stable.svg) ![pile](docs/assets/badges/pile.svg) ![docker](docs/assets/badges/docker.svg) ![licence](docs/assets/badges/licence.svg)
+![statut](docs/assets/badges/statut-stable.svg) ![version](docs/assets/badges/version.svg) ![pile](docs/assets/badges/pile.svg) ![docker](docs/assets/badges/docker.svg) ![licence](docs/assets/badges/licence.svg)
 
 **Esperanto** • [Français](docs/i18n/README.fr.md) • [English](docs/i18n/README.en.md) • [Español](docs/i18n/README.es.md)
 
@@ -55,7 +54,7 @@ Reveno al PHP kaj detaloj: [dokumentaro de la Go-servilo (en la franca)](docs/se
 | Piktogramoj | Emblemoj de la Fediverso kaj de Bluesky (AT Protocol) unue, loka Font Awesome, fora bildo |
 | Videoj | 100 por konto; proprietaj retoj estas rifuzitaj por novaj aldonoj |
 | Etosoj | CyberPunk, Punk, Artiste, Vaporwave, Minimaliste, Perso (koloroj kaj fonbildo) |
-| Interfaco | En la franca, adaptita al poŝtelefono |
+| Interfaco | Esperanto (apriore), franca, angla kaj hispana; adaptita al poŝtelefono |
 
 ## Ekrankopioj
 

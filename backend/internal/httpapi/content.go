@@ -57,7 +57,7 @@ func (s *server) content(id int64) ([]store.Link, []store.Video, error) {
 func (s *server) publicMember(c *gin.Context) {
 	member, err := s.store.MemberByUsername(c.Param("username"))
 	if errors.Is(err, store.ErrNotFound) {
-		fail(c, http.StatusNotFound, "Page introuvable.")
+		fail(c, http.StatusNotFound, "not_found")
 		return
 	}
 	var links []store.Link
@@ -159,13 +159,13 @@ func profileError(old, p store.Profile) string {
 	}
 	switch {
 	case grown(old.DisplayName, p.DisplayName, maxName), grown(old.Bio, p.Bio, maxBio):
-		return "Nom affiché ou bio trop long."
+		return "profile_too_long"
 	case bad(old.SocialURL, p.SocialURL, security.IsPublicURL):
-		return "Le lien du profil doit commencer par http:// ou https://."
+		return "profile_url"
 	case bad(old.AvatarURL, p.AvatarURL, security.IsPublicURL):
-		return "L'avatar doit être une URL http(s)."
+		return "avatar_url"
 	case bad(old.CustomBGImage, p.CustomBGImage, security.IsCSSURL):
-		return "L'image de fond doit être une URL http(s) valide et sécurisée."
+		return "background_url"
 	}
 	return ""
 }
@@ -182,7 +182,7 @@ func (s *server) saveProfile(c *gin.Context, m store.Member) {
 func formInt(c *gin.Context, name string) (int64, bool) {
 	value, err := strconv.ParseInt(c.PostForm(name), 10, 64)
 	if err != nil {
-		fail(c, http.StatusBadRequest, "Valeur numérique invalide : "+name+".")
+		fail(c, http.StatusBadRequest, "bad_number")
 	}
 	return value, err == nil
 }
@@ -204,11 +204,11 @@ func (s *server) addLink(c *gin.Context, m store.Member) {
 		Icon: security.NormalizeIcon(c.PostForm("icon")), SortOrder: order,
 	}
 	if link.Title == "" || tooLong(link.Title, maxTitle) {
-		fail(c, http.StatusBadRequest, "Titre obligatoire (200 caractères au plus).")
+		fail(c, http.StatusBadRequest, "link_title")
 		return
 	}
 	if !security.IsLinkURL(link.URL) || tooLong(link.URL, maxURL) || tooLong(link.Icon, maxURL) {
-		fail(c, http.StatusBadRequest, "URL invalide. Utilise http(s), mailto ou tel.")
+		fail(c, http.StatusBadRequest, "link_url")
 		return
 	}
 	created(c, s.store.AddLink(m.ID, link, maxLinks))
@@ -225,12 +225,12 @@ func (s *server) addVideo(c *gin.Context, m store.Member) {
 		ThumbnailURL: strings.TrimSpace(c.PostForm("thumbnail_url")), SortOrder: order,
 	}
 	if !security.IsFreeNetworkVideoURL(video.VideoURL) || tooLong(video.VideoURL, maxURL) {
-		fail(c, http.StatusBadRequest, "URL refusée : seules les vidéos de réseaux sociaux libres sont acceptées (PeerTube, Odysee, Mastodon, Pixelfed…).")
+		fail(c, http.StatusBadRequest, "video_url")
 		return
 	}
 	if tooLong(video.Caption, maxTitle) || tooLong(video.ThumbnailURL, maxURL) ||
 		(video.ThumbnailURL != "" && !security.IsPublicURL(video.ThumbnailURL)) {
-		fail(c, http.StatusBadRequest, "Légende trop longue ou URL de vignette invalide.")
+		fail(c, http.StatusBadRequest, "video_fields")
 		return
 	}
 	created(c, s.store.AddVideo(m.ID, video, maxVideos))
@@ -239,7 +239,7 @@ func (s *server) addVideo(c *gin.Context, m store.Member) {
 func created(c *gin.Context, err error) {
 	switch {
 	case errors.Is(err, store.ErrFull):
-		fail(c, http.StatusBadRequest, "Limite atteinte : supprime un élément avant d'en ajouter.")
+		fail(c, http.StatusBadRequest, "limit")
 	case err != nil:
 		internal(c, err)
 	default:

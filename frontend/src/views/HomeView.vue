@@ -1,9 +1,11 @@
 <script setup>
+const version = __APP_VERSION__
+import { t } from '../i18n'
 const features = [
-  { icon: 'fa-solid fa-palette', title: '6 THÈMES', desc: 'CyberPunk, Punk, Artiste, Vaporwave, Minimaliste, Perso' },
-  { icon: 'fa-solid fa-link', title: 'LIENS ILLIMITÉS', desc: 'Ajoute tous tes réseaux avec icônes' },
-  { icon: 'fa-solid fa-music', title: 'VIDÉOS', desc: 'Intègre tes meilleures vidéos directement' },
-  { icon: 'fa-solid fa-gauge-high', title: 'PAGE RAPIDE', desc: 'Go + Vue.js, aucune dépendance lourde' },
+  { icon: 'fa-solid fa-palette', title: 'home.themes', desc: 'home.themesDesc' },
+  { icon: 'fa-solid fa-link', title: 'home.links', desc: 'home.linksDesc' },
+  { icon: 'fa-solid fa-music', title: 'home.videos', desc: 'home.videosDesc' },
+  { icon: 'fa-solid fa-gauge-high', title: 'home.fast', desc: 'home.fastDesc' },
 ]
 </script>
 
@@ -11,24 +13,25 @@ const features = [
   <div class="home">
     <div class="logo">Tik<span>Links</span></div>
     <p class="tagline">
-      Crée gratuitement ta page de liens personnalisée.<br />
-      Six thèmes. Vidéos intégrées. Admin complet.
+      {{ t('home.tagline1') }}<br />
+      {{ t('home.tagline2') }}
     </p>
     <div class="ctas">
       <router-link to="/register" class="btn btn-primary">
-        <i class="fa-solid fa-user-plus"></i> Créer ma page
+        <i class="fa-solid fa-user-plus"></i> {{ t('home.create') }}
       </router-link>
       <router-link to="/login" class="btn btn-ghost">
-        <i class="fa-solid fa-right-to-bracket"></i> Connexion
+        <i class="fa-solid fa-right-to-bracket"></i> {{ t('auth.login') }}
       </router-link>
     </div>
     <div class="features">
       <div v-for="feat in features" :key="feat.title" class="feat">
         <div class="feat-icon"><i :class="feat.icon"></i></div>
-        <div class="feat-title">{{ feat.title }}</div>
-        <div class="feat-desc">{{ feat.desc }}</div>
+        <div class="feat-title">{{ t(feat.title) }}</div>
+        <div class="feat-desc">{{ t(feat.desc) }}</div>
       </div>
     </div>
+    <div class="version">TikLinks v{{ version }}</div>
   </div>
 </template>
 
@@ -153,4 +156,5 @@ const features = [
   color: #7080a0;
   line-height: 1.4;
 }
+.version { margin-top: 32px; font-size: 12px; opacity: 0.6; }
 </style>

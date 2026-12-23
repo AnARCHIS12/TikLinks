@@ -28,7 +28,7 @@ func legacyTarget(q url.Values) string {
 func (s *server) spa(c *gin.Context) {
 	path := c.Request.URL.Path
 	if c.Request.Method != http.MethodGet && c.Request.Method != http.MethodHead || strings.HasPrefix(path, "/api/") {
-		fail(c, http.StatusNotFound, "Introuvable.")
+		fail(c, http.StatusNotFound, "not_found")
 		return
 	}
 	if path == "/" || path == "/index.php" {

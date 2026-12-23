@@ -4,10 +4,9 @@
   <img src="../../docs/assets/logo.png" alt="TikLinks" width="320">
 </p>
 
-> Página de enlaces autoalojada y orientada a las redes libres: servidor Go, interfaz Vue 3, base SQLite.<br>
-> La interfaz en sí solo existe por ahora en francés.
+> Página de enlaces autoalojada y orientada a las redes libres: servidor Go, interfaz Vue 3, base SQLite.
 
-![statut](../../docs/assets/badges/statut-stable.svg) ![pile](../../docs/assets/badges/pile.svg) ![docker](../../docs/assets/badges/docker.svg) ![licence](../../docs/assets/badges/licence.svg)
+![statut](../../docs/assets/badges/statut-stable.svg) ![version](../../docs/assets/badges/version.svg) ![pile](../../docs/assets/badges/pile.svg) ![docker](../../docs/assets/badges/docker.svg) ![licence](../../docs/assets/badges/licence.svg)
 
 [Esperanto](../../README.md) • [Français](README.fr.md) • [English](README.en.md) • **Español**
 
@@ -55,7 +54,7 @@ Vuelta a PHP y detalles: [documentación del servidor Go (en francés)](../../do
 | Iconos | Logotipos del Fediverso y de Bluesky (AT Protocol) destacados, Font Awesome local, imagen remota |
 | Vídeos | 100 por cuenta; las redes privativas se rechazan en las nuevas incorporaciones |
 | Temas | CyberPunk, Punk, Artiste, Vaporwave, Minimaliste, Perso (colores e imagen de fondo) |
-| Interfaz | En francés, adaptada al móvil |
+| Interfaz | Esperanto (por defecto), francés, inglés y español; adaptada al móvil |
 
 ## Capturas
 

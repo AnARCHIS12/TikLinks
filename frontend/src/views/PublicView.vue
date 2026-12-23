@@ -1,4 +1,5 @@
 <script setup>
+import { t } from '../i18n'
 import { ref, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { api } from '../api'
@@ -30,13 +31,13 @@ onMounted(async () => {
 
 <template>
   <div class="public" :style="style">
-    <div v-if="loading" class="state">Chargement…</div>
+    <div v-if="loading" class="state">{{ t('public.loading') }}</div>
 
     <div v-else-if="notFound" class="state">
       <div class="logo">Tik<span>Links</span></div>
-      <h1>Page introuvable</h1>
-      <p>Cette page n'existe pas ou a été supprimée.</p>
-      <router-link to="/">Retour à l'accueil</router-link>
+      <h1>{{ t('notFound.title') }}</h1>
+      <p>{{ t('notFound.text') }}</p>
+      <router-link to="/">{{ t('notFound.back') }}</router-link>
     </div>
 
     <div v-else class="container">
@@ -58,7 +59,7 @@ onMounted(async () => {
       <div v-if="member.bio" class="bio">{{ member.bio }}</div>
 
       <template v-if="links.length">
-        <div class="section-title">Mes liens</div>
+        <div class="section-title">{{ t('public.links') }}</div>
         <a
           v-for="link in links"
           :key="link.id"
@@ -77,7 +78,7 @@ onMounted(async () => {
       </template>
 
       <template v-if="videos.length">
-        <div class="section-title" style="margin-top: 30px">Mes meilleures vidéos</div>
+        <div class="section-title" style="margin-top: 30px">{{ t('public.videos') }}</div>
         <div class="videos-grid">
           <div v-for="video in videos" :key="video.id" class="video-card">
             <a :href="video.video_url" target="_blank" rel="noopener noreferrer" class="video-link">
@@ -92,17 +93,17 @@ onMounted(async () => {
                 />
                 <div class="video-play">
                   <i :class="video.thumbnail_url ? 'fa-solid fa-play' : 'fa-solid fa-film'"></i>
-                  <span v-if="!video.thumbnail_url">Voir</span>
+                  <span v-if="!video.thumbnail_url">{{ t('public.watch') }}</span>
                 </div>
               </div>
-              <div class="video-caption">{{ video.caption || 'Vidéo' }}</div>
+              <div class="video-caption">{{ video.caption || t('public.video') }}</div>
             </a>
           </div>
         </div>
       </template>
 
       <div class="powered">
-        Propulsé par <a href="/">TikLinks</a> · Crée ta page <router-link to="/register">gratuitement</router-link>
+        {{ t('public.powered') }} <a href="/">TikLinks</a> · {{ t('public.createYours') }} <router-link to="/register">{{ t('public.free') }}</router-link>
       </div>
     </div>
   </div>

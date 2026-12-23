@@ -1,4 +1,5 @@
 <script setup>
+import { t } from '../i18n'
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { api } from '../api'
@@ -30,13 +31,13 @@ async function submit() {
   <div class="totp-page">
     <div class="box">
       <div class="logo">Tik<span>Links</span></div>
-      <div class="tagline">// double authentification //</div>
+      <div class="tagline">{{ t('totp.tagline') }}</div>
       <div class="card">
-        <div class="card-title">CODE 2FA</div>
+        <div class="card-title">{{ t('totp.title') }}</div>
         <div v-if="error" class="error">{{ error }}</div>
         <form @submit.prevent="submit">
           <div class="form-group">
-            <label>Code 6 chiffres</label>
+            <label>{{ t('totp.label') }}</label>
             <input
               v-model="code"
               type="text"
@@ -50,7 +51,7 @@ async function submit() {
           </div>
           <button type="submit" class="btn" :disabled="submitting">
             <i class="fa-solid fa-shield-halved"></i>
-            {{ submitting ? 'Vérification…' : 'Vérifier' }}
+            {{ submitting ? t('totp.verifying') : t('totp.verify') }}
           </button>
         </form>
       </div>

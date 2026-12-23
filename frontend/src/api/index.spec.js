@@ -82,7 +82,7 @@ describe('client API', () => {
     }
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(response)
 
-    await expect(api.me()).rejects.toThrow('Erreur réseau.')
+    await expect(api.me()).rejects.toThrow('Reta eraro.')
   })
 
   it('logout est un POST sans corps', async () => {

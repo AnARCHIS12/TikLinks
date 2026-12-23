@@ -4,10 +4,9 @@
   <img src="../../docs/assets/logo.png" alt="TikLinks" width="320">
 </p>
 
-> Self-hosted link page geared towards free networks: Go server, Vue 3 interface, SQLite database.<br>
-> The interface itself is currently available in French only.
+> Self-hosted link page geared towards free networks: Go server, Vue 3 interface, SQLite database.
 
-![statut](../../docs/assets/badges/statut-stable.svg) ![pile](../../docs/assets/badges/pile.svg) ![docker](../../docs/assets/badges/docker.svg) ![licence](../../docs/assets/badges/licence.svg)
+![statut](../../docs/assets/badges/statut-stable.svg) ![version](../../docs/assets/badges/version.svg) ![pile](../../docs/assets/badges/pile.svg) ![docker](../../docs/assets/badges/docker.svg) ![licence](../../docs/assets/badges/licence.svg)
 
 [Esperanto](../../README.md) • [Français](README.fr.md) • **English** • [Español](README.es.md)
 
@@ -55,7 +54,7 @@ Going back to PHP and details: [Go server documentation (in French)](../../docs/
 | Icons | Fediverse and Bluesky (AT Protocol) logos first, local Font Awesome, remote image |
 | Videos | 100 per account; proprietary networks are refused for new additions |
 | Themes | CyberPunk, Punk, Artiste, Vaporwave, Minimaliste, Perso (colours and background image) |
-| Interface | In French, adapted to mobile |
+| Interface | Esperanto (default), French, English and Spanish; mobile friendly |
 
 ## Screenshots
 

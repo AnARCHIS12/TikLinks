@@ -10,13 +10,13 @@ const presets = {
 }
 
 export const customColors = [
-  { key: 'custom_bg_color', label: 'Fond', fallback: '#101018' },
-  { key: 'custom_card_color', label: 'Cartes', fallback: '#ffffff' },
-  { key: 'custom_border_color', label: 'Bordures', fallback: '#111111' },
-  { key: 'custom_text_color', label: 'Texte', fallback: '#ffffff' },
-  { key: 'custom_sub_color', label: 'Texte secondaire', fallback: '#d0d0d0' },
-  { key: 'custom_button_color', label: 'Boutons', fallback: '#ffffff' },
-  { key: 'custom_button_text_color', label: 'Texte des boutons', fallback: '#111111' },
+  { key: 'custom_bg_color', label: 'color.bg', fallback: '#101018' },
+  { key: 'custom_card_color', label: 'color.card', fallback: '#ffffff' },
+  { key: 'custom_border_color', label: 'color.border', fallback: '#111111' },
+  { key: 'custom_text_color', label: 'color.text', fallback: '#ffffff' },
+  { key: 'custom_sub_color', label: 'color.sub', fallback: '#d0d0d0' },
+  { key: 'custom_button_color', label: 'color.button', fallback: '#ffffff' },
+  { key: 'custom_button_text_color', label: 'color.buttonText', fallback: '#111111' },
 ]
 
 function customPreset(member) {
