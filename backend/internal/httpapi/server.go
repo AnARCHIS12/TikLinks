@@ -70,6 +70,7 @@ func New(s *store.Store, cfg Config) (http.Handler, error) {
 		api.POST(path, srv.auth(handler))
 	}
 	r.Static("/assets", cfg.Assets)
+	r.GET("/robots.txt", robotsTxt)
 	r.NoRoute(srv.spa)
 	return r, nil
 }
@@ -86,11 +87,16 @@ func warnUntrustedProxy() gin.HandlerFunc {
 	}
 }
 
+func robotsTxt(c *gin.Context) {
+	c.Data(http.StatusOK, "text/plain; charset=utf-8", []byte("User-agent: *\nDisallow: /\n"))
+}
+
 func securityHeaders(c *gin.Context) {
 	c.Header("X-Content-Type-Options", "nosniff")
 	c.Header("X-Frame-Options", "SAMEORIGIN")
 	c.Header("Referrer-Policy", "strict-origin-when-cross-origin")
 	c.Header("Permissions-Policy", "geolocation=(), camera=(), microphone=()")
+	c.Header("X-Robots-Tag", "noindex, nofollow, noarchive, nosnippet")
 	c.Header("Content-Security-Policy", policy)
 	c.Next()
 }

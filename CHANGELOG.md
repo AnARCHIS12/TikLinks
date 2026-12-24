@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 - 2026-12-24
+
+- Protection anti-indexation intégrée par défaut : route `/robots.txt` (`Disallow: /`), en-tête HTTP `X-Robots-Tag: noindex, nofollow, noarchive, nosnippet` et balise HTML `<meta name="robots">`.
+
 ## 1.0.1 - 2026-12-23
 
 - Vérification anti-robot (ALTCHA) à l'inscription, servie par TikLinks, sans service extérieur. Active dès que le site est en HTTPS ; `TIKLINKS_CAPTCHA=off` la désactive.

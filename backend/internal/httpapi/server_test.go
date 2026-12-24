@@ -394,3 +394,33 @@ func TestErrorCodesHaveMessages(t *testing.T) {
 		}
 	}
 }
+
+func TestAntiIndexing(t *testing.T) {
+	base := newServer(t, filepath.Join(t.TempDir(), "db.sqlite"))
+	res, err := http.Get(base + "/robots.txt")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = res.Body.Close() }()
+	body, _ := io.ReadAll(res.Body)
+	if res.StatusCode != http.StatusOK {
+		t.Fatalf("/robots.txt : %d au lieu de 200", res.StatusCode)
+	}
+	if got := string(body); got != "User-agent: *\nDisallow: /\n" {
+		t.Fatalf("/robots.txt : contenu inattendu %q", got)
+	}
+	if got := res.Header.Get("X-Robots-Tag"); got != "noindex, nofollow, noarchive, nosnippet" {
+		t.Fatalf("X-Robots-Tag : %q inattendu", got)
+	}
+	if ct := res.Header.Get("Content-Type"); !strings.HasPrefix(ct, "text/plain") {
+		t.Fatalf("Content-Type : %q inattendu", ct)
+	}
+	home, err := http.Get(base + "/")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = home.Body.Close() }()
+	if got := home.Header.Get("X-Robots-Tag"); got != "noindex, nofollow, noarchive, nosnippet" {
+		t.Fatalf("X-Robots-Tag sur / : %q inattendu", got)
+	}
+}

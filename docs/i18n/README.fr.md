@@ -6,7 +6,7 @@
 
 > Page de liens auto-hébergée, orientée réseaux libres : serveur Go, interface Vue 3, base SQLite.
 
-![statut](../../docs/assets/badges/statut-stable.svg) ![version](../../docs/assets/badges/version-1.0.1.svg) ![pile](../../docs/assets/badges/pile.svg) ![docker](../../docs/assets/badges/docker.svg) ![licence](../../docs/assets/badges/licence.svg)
+![statut](../../docs/assets/badges/statut-stable.svg) ![version](../../docs/assets/badges/version-1.0.2.svg) ![pile](../../docs/assets/badges/pile.svg) ![docker](../../docs/assets/badges/docker.svg) ![licence](../../docs/assets/badges/licence.svg)
 
 [Esperanto](../../README.md) • **Français** • [English](README.en.md) • [Español](README.es.md)
 

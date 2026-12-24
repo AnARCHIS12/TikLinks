@@ -6,7 +6,7 @@
 
 > Self-hosted link page geared towards free networks: Go server, Vue 3 interface, SQLite database.
 
-![statut](../../docs/assets/badges/statut-stable.svg) ![version](../../docs/assets/badges/version-1.0.1.svg) ![pile](../../docs/assets/badges/pile.svg) ![docker](../../docs/assets/badges/docker.svg) ![licence](../../docs/assets/badges/licence.svg)
+![statut](../../docs/assets/badges/statut-stable.svg) ![version](../../docs/assets/badges/version-1.0.2.svg) ![pile](../../docs/assets/badges/pile.svg) ![docker](../../docs/assets/badges/docker.svg) ![licence](../../docs/assets/badges/licence.svg)
 
 [Esperanto](../../README.md) • [Français](README.fr.md) • **English** • [Español](README.es.md)
 
